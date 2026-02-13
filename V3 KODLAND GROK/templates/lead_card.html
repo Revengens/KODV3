@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Карточка сделки</title>
+<style>
+        :root {
+            /* Dark Theme (Default) */
+            --bg-primary: #1a1a2e;
+            --bg-secondary: #16213e;
+            --bg-card: #1f2b47;
+            --bg-input: #283553;
+            --text-primary: #e0e7ff;
+            --text-secondary: #a0a8cd;
+            --text-muted: #6b7294;
+            --accent: #8b9eff;
+            --accent-hover: #a5b4fc;
+            --border: #3d4a6b;
+            --success: #34d399;
+            --danger: #f87171;
+            --warning: #fbbf24;
+        }
+
+        /* Light Theme Overrides */
+        [data-theme="light"] {
+            --bg-primary: #f3f4f6;
+            --bg-secondary: #ffffff;
+            --bg-card: #f9fafb;
+            --bg-input: #e5e7eb;
+            --text-primary: #111827;
+            --text-secondary: #4b5563;
+            --text-muted: #9ca3af;
+            --accent: #667eea;
+            --accent-hover: #5a67d8;
+            --border: #d1d5db;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+        }
+
+        * {margin:0;padding:0;box-sizing:border-box}
+        body {font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg-primary);color:var(--text-primary);min-height:100vh;padding:20px;transition: background 0.3s, color 0.3s;}
+        
+        /* Остальной CSS остался без изменений, он подтянет переменные выше */
+        .loading-container{max-width:600px;margin:100px auto;text-align:center}
+        .spinner{width:40px;height:40px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 16px}
+        @keyframes spin{to{transform:rotate(360deg)}}
+        .error-msg{background:rgba(248,113,113,.1);border:1px solid var(--danger);color:var(--danger);padding:12px 16px;border-radius:8px;margin-top:16px}
+        
+        .card{max-width:900px;margin:0 auto;background:var(--bg-secondary);border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.4);display:none}.card.active{display:block}.card-header{background:linear-gradient(135deg,var(--accent) 0%,#764ba2 100%);padding:20px 24px;display:flex;justify-content:space-between;align-items:center}.card-header-left{display:flex;align-items:center;gap:16px;flex:1}.status-select{background:rgba(255,255,255,.2);border:none;color:white;padding:8px 14px;border-radius:20px;font-size:13px;font-weight:600;cursor:pointer;min-width:180px}.status-select option{background:var(--bg-secondary);color:var(--text-primary)}.lead-name-input{background:rgba(255,255,255,.1);border:1px solid transparent;color:white;font-size:18px;font-weight:700;padding:8px 16px;border-radius:8px;flex:1;min-width:250px}.lead-name-input:focus{outline:none;background:rgba(255,255,255,.2)}.header-btn{background:rgba(255,255,255,.15);border:none;color:white;padding:8px 14px;border-radius:8px;cursor:pointer;font-size:13px;margin-left:8px}.header-btn:hover{background:rgba(255,255,255,.25)}.tags-section{padding:16px 24px;background:var(--bg-card);border-bottom:1px solid var(--border)}.tags-label{font-size:11px;color:var(--text-muted);text-transform:uppercase;margin-bottom:10px}.tags-container{display:flex;flex-wrap:wrap;gap:8px}.tag{background:linear-gradient(135deg,var(--accent),#764ba2);color:white;padding:6px 12px;border-radius:16px;font-size:12px;font-weight:500;display:flex;align-items:center;gap:6px}.tag-remove{cursor:pointer;opacity:.7;font-size:14px}.tag-remove:hover{opacity:1}.add-tag-btn{background:var(--bg-input);border:2px dashed var(--border);color:var(--text-muted);padding:6px 14px;border-radius:16px;font-size:12px;cursor:pointer}.add-tag-btn:hover{border-color:var(--accent);color:var(--accent)}.card-body{padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:24px}.section{background:var(--bg-card);border-radius:12px;padding:16px}.section-title{font-size:12px;font-weight:600;color:var(--text-muted);text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:8px}.section-title::before{content:'';width:4px;height:14px;background:var(--accent);border-radius:2px}.field{margin-bottom:12px}.field:last-child{margin-bottom:0}.field-label{font-size:11px;color:var(--text-muted);margin-bottom:4px}.field-value{background:var(--bg-input);border:1px solid transparent;border-radius:8px;padding:10px 12px;color:var(--text-primary);font-size:14px;width:100%}.field-value:hover{border-color:var(--border)}.field-value:focus{outline:none;border-color:var(--accent)}select.field-value{cursor:pointer}.contact-row{display:flex;gap:8px;margin-bottom:8px}.contact-row input{flex:1}.copyable{cursor:pointer}.copyable.copied{background:rgba(52,211,153,.2)!important;border-color:var(--success)!important}.remove-btn{background:var(--bg-input);border:none;color:var(--text-muted);width:36px;height:36px;border-radius:8px;cursor:pointer;font-size:14px}.remove-btn:hover{background:var(--danger);color:white}.add-field-btn{background:transparent;border:1px dashed var(--border);color:var(--text-muted);padding:8px 12px;border-radius:8px;cursor:pointer;font-size:13px;width:100%;margin-top:8px}.add-field-btn:hover{border-color:var(--accent);color:var(--accent)}.toggle-container{display:flex;align-items:center;gap:12px}.toggle{width:50px;height:26px;background:var(--bg-input);border-radius:13px;cursor:pointer;position:relative;transition:background .3s}.toggle.active{background:var(--success)}.toggle::after{content:'';position:absolute;width:20px;height:20px;background:white;border-radius:50%;top:3px;left:3px;transition:transform .3s}.toggle.active::after{transform:translateX(24px)}.toggle-label{font-size:14px;color:var(--text-secondary)}.date-picker{position:relative}.date-display{background:var(--bg-input);border:1px solid transparent;border-radius:8px;padding:10px 12px;color:var(--text-primary);font-size:14px;cursor:pointer;display:flex;justify-content:space-between}.date-display:hover{border-color:var(--border)}.calendar-popup{position:absolute;top:100%;left:0;margin-top:8px;background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:16px;z-index:100;box-shadow:0 10px 40px rgba(0,0,0,.4);display:none;width:340px}.calendar-popup.active{display:block}.calendar-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.calendar-nav{background:var(--bg-input);border:none;color:var(--text-primary);width:42px;height:36px;border-radius:8px;cursor:pointer;font-size:15px;font-weight:600;min-width:42px}.calendar-nav:hover{background:var(--accent)}.calendar-weekdays,.calendar-days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.calendar-weekday{text-align:center;font-size:11px;color:var(--text-muted);padding:4px}.calendar-day{text-align:center;padding:8px;border-radius:8px;cursor:pointer;font-size:13px}.calendar-day:hover{background:var(--bg-input)}.calendar-day.selected{background:var(--accent);color:white}.calendar-day.other-month{color:var(--text-muted)}.time-picker{position:relative}.time-popup{position:absolute;top:100%;left:0;margin-top:8px;background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:16px;z-index:100;box-shadow:0 10px 40px rgba(0,0,0,.4);display:none;width:340px;gap:16px}.time-popup.active{display:flex}.time-column{flex:1;max-height:240px;overflow-y:auto}.time-column-label{font-size:11px;color:var(--text-muted);text-align:center;margin-bottom:8px}.time-option{padding:10px 8px;text-align:center;border-radius:6px;cursor:pointer;font-size:15px}.time-option:hover{background:var(--bg-input)}.time-option.selected{background:var(--accent);color:white}.notes-section{grid-column:1/-1}.notes-list{max-height:200px;overflow-y:auto;margin-bottom:12px}.note-item{background:var(--bg-input);border-radius:8px;padding:12px;margin-bottom:8px;position:relative;border-left:3px solid transparent}.note-item.pinned{border-left-color:var(--warning);background:rgba(251,191,36,.1)}.note-item:hover .note-actions{opacity:1}.note-text{font-size:14px;margin-bottom:6px}.note-text.editing{background:var(--bg-secondary);padding:8px;border-radius:6px;border:1px solid var(--accent);outline:none}.note-meta{font-size:11px;color:var(--text-muted)}.note-actions{position:absolute;top:10px;right:10px;display:flex;gap:4px;opacity:0;transition:opacity .2s}.note-action-btn{background:var(--bg-secondary);border:none;color:var(--text-muted);width:28px;height:28px;border-radius:6px;cursor:pointer;font-size:12px}.note-action-btn:hover{color:var(--text-primary)}.note-action-btn.pinned{color:var(--warning)}.note-action-btn.delete:hover{background:var(--danger);color:white}.note-input-wrapper{display:flex;gap:8px}.note-input{flex:1;background:var(--bg-input);border:1px solid var(--border);border-radius:8px;padding:12px;color:var(--text-primary);font-size:14px;resize:none;font-family:inherit}.note-input:focus{outline:none;border-color:var(--accent)}.note-send-btn{background:var(--accent);border:none;color:white;padding:12px 20px;border-radius:8px;cursor:pointer;font-weight:600}.note-send-btn:hover{background:var(--accent-hover)}.card-footer{padding:16px 24px;background:var(--bg-card);border-top:1px solid var(--border);display:flex;justify-content:space-between}.footer-btn{background:var(--bg-input);border:1px solid var(--border);color:var(--text-secondary);padding:10px 16px;border-radius:8px;cursor:pointer;font-size:13px}.footer-btn:hover{border-color:var(--accent);color:var(--accent)}.footer-btn-primary{background:var(--accent);border-color:var(--accent);color:white}.footer-btn-primary:hover{background:var(--accent-hover)}.copy-toast,.save-indicator{position:fixed;background:var(--success);color:white;padding:12px 20px;border-radius:8px;opacity:0;transition:all .3s;z-index:1000}.copy-toast{bottom:20px;right:20px;transform:translateY(20px)}.save-indicator{top:20px;right:20px;transform:translateY(-20px)}.copy-toast.show,.save-indicator.show{opacity:1;transform:translateY(0)}.save-indicator.error{background:var(--danger)}.confirm-modal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:2000}.confirm-modal.active{display:flex}.confirm-box{background:var(--bg-secondary);border-radius:16px;padding:24px;max-width:400px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.5)}.confirm-icon{font-size:48px;margin-bottom:16px}.confirm-title{font-size:18px;font-weight:600;margin-bottom:8px}.confirm-text{color:var(--text-secondary);margin-bottom:24px;font-size:14px}.confirm-buttons{display:flex;gap:12px;justify-content:center}.confirm-btn{padding:12px 24px;border-radius:8px;border:none;cursor:pointer;font-size:14px;font-weight:600}.confirm-btn-cancel{background:var(--bg-input);color:var(--text-primary)}.confirm-btn-cancel:hover{background:var(--border)}.confirm-btn-danger{background:var(--danger);color:white}.confirm-btn-danger:hover{background:#ef5350}::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+        .tag-autocomplete{position:relative;display:inline-block}
+        .tag-search-input{background:var(--bg-input);border:2px dashed var(--border);color:var(--text-primary);padding:6px 14px;border-radius:16px;font-size:12px;width:180px;outline:none}
+        .tag-search-input:focus{border-color:var(--accent)}
+        .tag-search-input::placeholder{color:var(--text-muted)}
+        .tag-dropdown{position:absolute;top:100%;left:0;margin-top:4px;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;max-height:250px;overflow-y:auto;min-width:280px;z-index:100;box-shadow:0 10px 40px rgba(0,0,0,.4);display:none}
+        .tag-dropdown.active{display:block}
+        .tag-option{padding:10px 14px;cursor:pointer;font-size:13px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between}
+        .tag-option:last-child{border-bottom:none}
+        .tag-option:hover{background:var(--bg-input)}
+        .tag-option-name{color:var(--text-primary)}
+        .tag-option-count{color:var(--text-muted);font-size:11px}
+        .tag-dropdown-empty{padding:12px 14px;color:var(--text-muted);font-size:13px;text-align:center}
+    </style>
+</head>
+<body>
+    <!-- Лоадер при загрузке -->
+    <div class="loading-container" id="loadingContainer">
+        <div class="spinner"></div>
+        <div>Загрузка сделки...</div>
+        <div class="error-msg" id="errorMsg" style="display:none"></div>
+    </div>
+
+    <!-- Карточка сделки -->
+    <div class="card" id="leadCard">
+        <div class="card-header">
+            <div class="card-header-left">
+                <select class="status-select" id="statusSelect" onchange="saveFieldImmediately('status')"></select>
+                <input type="text" class="lead-name-input" id="leadName" placeholder="Название сделки">
+            </div>
+            <div class="card-header-right"><button class="header-btn" id="openAmoBtn">🔗 AmoCRM</button></div>
+        </div>
+        <div class="tags-section"><div class="tags-label">Теги</div><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><div class="tags-container" id="tagsContainer"></div><div class="tag-autocomplete"><input type="text" class="tag-search-input" id="tagSearchInput" placeholder="+ Добавить тег..." onfocus="showTagDropdown()" oninput="filterTags(this.value)"><div class="tag-dropdown" id="tagDropdown"></div></div></div></div>
+        <div class="card-body">
+            <div class="section">
+                <div class="section-title">Ребёнок</div>
+                <div class="field"><div class="field-label">Имя</div><input type="text" class="field-value" id="childName"></div>
+                <div class="field"><div class="field-label">Фамилия</div><input type="text" class="field-value" id="childLastName"></div>
+                <div class="field"><div class="field-label">Возраст</div><input type="number" class="field-value" id="childAge"></div>
+            </div>
+            <div class="section">
+                <div class="section-title">Контакт (родитель)</div>
+                <div class="field"><div class="field-label">Имя</div><input type="text" class="field-value" id="contactName"></div>
+                <div class="field"><div class="field-label">Телефон</div><div id="phonesContainer"></div><button class="add-field-btn" onclick="addPhone()">+ Добавить телефон</button></div>
+                <div class="field"><div class="field-label">Email</div><div id="emailsContainer"></div><button class="add-field-btn" onclick="addEmail()">+ Добавить email</button></div>
+                <div class="field"><div class="field-label">Есть WhatsApp?</div><div class="toggle-container"><div class="toggle" id="whatsappToggle" onclick="toggleWhatsapp()"></div><span class="toggle-label" id="whatsappLabel">Нет</span></div></div>
+            </div>
+            <div class="section">
+                <div class="section-title">Мастер-класс</div>
+                <div class="field"><div class="field-label">Дата МК</div><div class="date-picker" id="datePicker"><div class="date-display" onclick="toggleCalendar()"><span id="selectedDate">— Не выбрано —</span><span>📅</span></div><div class="calendar-popup" id="calendarPopup"><div class="calendar-header"><button class="calendar-nav" onclick="prevMonth()">◀</button><span id="calendarMonth"></span><button class="calendar-nav" onclick="nextMonth()">▶</button></div><div class="calendar-weekdays"><div class="calendar-weekday">Пн</div><div class="calendar-weekday">Вт</div><div class="calendar-weekday">Ср</div><div class="calendar-weekday">Чт</div><div class="calendar-weekday">Пт</div><div class="calendar-weekday">Сб</div><div class="calendar-weekday">Вс</div></div><div class="calendar-days" id="calendarDays"></div></div></div></div>
+                <div class="field"><div class="field-label">Время МК</div><div class="time-picker" id="timePicker"><div class="date-display" onclick="toggleTimePicker()"><span id="selectedTime">— Не выбрано —</span><span>🕐</span></div><div class="time-popup" id="timePopup"><div class="time-column"><div class="time-column-label">Часы</div><div id="hoursColumn"></div></div><div class="time-column"><div class="time-column-label">Минуты</div><div id="minutesColumn"></div></div></div></div></div>
+                <div class="field"><div class="field-label">Площадка</div><select class="field-value" id="mkArea" data-field-id="320185" onchange="saveSelectImmediately(this)"></select></div>
+                <div class="field"><div class="field-label">Разница с МСК</div><select class="field-value" id="mskDiff" data-field-id="1283914" onchange="saveSelectImmediately(this)"></select></div>
+                <div class="field"><div class="field-label">Причина невыхода</div><select class="field-value" id="nonAttendanceReason" data-field-id="1307032" onchange="saveSelectImmediately(this)"></select></div>
+            </div>
+            <div class="section">
+                <div class="section-title">Управление</div>
+                <div class="field"><div class="field-label">Ответственный</div><select class="field-value" id="responsibleUser" onchange="saveFieldImmediately('responsible')"></select></div>
+                <div class="field"><div class="field-label">Подтвердил Автобукинг</div><select class="field-value" id="autobookingConfirm" data-field-id="1307956" onchange="saveSelectImmediately(this)"></select></div>
+                <div class="field"><div class="field-label">Причина отказа</div><select class="field-value" id="rejectReason" data-field-id="716874" onchange="saveSelectImmediately(this)"></select></div>
+            </div>
+            <div class="section notes-section">
+                <div class="section-title">Примечания</div>
+                <div class="notes-list" id="notesList"></div>
+                <div class="note-input-wrapper"><textarea class="note-input" id="noteInput" rows="2" placeholder="Написать примечание..."></textarea><button class="note-send-btn" onclick="addNote()">Добавить</button></div>
+            </div>
+        </div>
+        <div class="card-footer">
+            <button class="footer-btn" onclick="closeCard()">✕ Закрыть</button>
+            <button class="footer-btn footer-btn-primary" onclick="saveChanges()">💾 Сохранить изменения</button>
+        </div>
+    </div>
+
+    <div class="copy-toast" id="copyToast">Скопировано!</div>
+    <div class="save-indicator" id="saveIndicator">Сохранено</div>
+    
+    <div class="confirm-modal" id="confirmModal">
+        <div class="confirm-box">
+            <div class="confirm-icon" id="confirmIcon">⚠️</div>
+            <div class="confirm-title" id="confirmTitle">Подтвердите действие</div>
+            <div class="confirm-text" id="confirmText">Вы уверены?</div>
+            <div class="confirm-buttons">
+                <button class="confirm-btn confirm-btn-cancel" onclick="closeConfirm()">Отмена</button>
+                <button class="confirm-btn confirm-btn-danger" id="confirmAction">Удалить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Подключаем внешний JS файл -->
+    <script src="/static/js/lead_card.js"></script>
+</body>
+</html>

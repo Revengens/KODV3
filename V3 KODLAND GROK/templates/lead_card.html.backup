@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ÐšÐ°Ñ€Ñ‚Ð¾Ñ‡ÐºÐ° ÑÐ´ÐµÐ»ÐºÐ¸</title>
+    <style>
+        :root{--bg-primary:#1a1a2e;--bg-secondary:#16213e;--bg-card:#1f2b47;--bg-input:#283553;--text-primary:#e0e7ff;--text-secondary:#a0a8cd;--text-muted:#6b7294;--accent:#8b9eff;--accent-hover:#a5b4fc;--border:#3d4a6b;--success:#34d399;--danger:#f87171;--warning:#fbbf24}*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg-primary);color:var(--text-primary);min-height:100vh;padding:20px}
+        
+        .loading-container{max-width:600px;margin:100px auto;text-align:center}
+        .spinner{width:40px;height:40px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 16px}
+        @keyframes spin{to{transform:rotate(360deg)}}
+        .error-msg{background:rgba(248,113,113,.1);border:1px solid var(--danger);color:var(--danger);padding:12px 16px;border-radius:8px;margin-top:16px}
+        
+        .card{max-width:900px;margin:0 auto;background:var(--bg-secondary);border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.4);display:none}.card.active{display:block}.card-header{background:linear-gradient(135deg,var(--accent) 0%,#764ba2 100%);padding:20px 24px;display:flex;justify-content:space-between;align-items:center}.card-header-left{display:flex;align-items:center;gap:16px;flex:1}.status-select{background:rgba(255,255,255,.2);border:none;color:white;padding:8px 14px;border-radius:20px;font-size:13px;font-weight:600;cursor:pointer;min-width:180px}.status-select option{background:var(--bg-secondary);color:var(--text-primary)}.lead-name-input{background:rgba(255,255,255,.1);border:1px solid transparent;color:white;font-size:18px;font-weight:700;padding:8px 16px;border-radius:8px;flex:1;min-width:250px}.lead-name-input:focus{outline:none;background:rgba(255,255,255,.2)}.header-btn{background:rgba(255,255,255,.15);border:none;color:white;padding:8px 14px;border-radius:8px;cursor:pointer;font-size:13px;margin-left:8px}.header-btn:hover{background:rgba(255,255,255,.25)}.tags-section{padding:16px 24px;background:var(--bg-card);border-bottom:1px solid var(--border)}.tags-label{font-size:11px;color:var(--text-muted);text-transform:uppercase;margin-bottom:10px}.tags-container{display:flex;flex-wrap:wrap;gap:8px}.tag{background:linear-gradient(135deg,var(--accent),#764ba2);color:white;padding:6px 12px;border-radius:16px;font-size:12px;font-weight:500;display:flex;align-items:center;gap:6px}.tag-remove{cursor:pointer;opacity:.7;font-size:14px}.tag-remove:hover{opacity:1}.add-tag-btn{background:var(--bg-input);border:2px dashed var(--border);color:var(--text-muted);padding:6px 14px;border-radius:16px;font-size:12px;cursor:pointer}.add-tag-btn:hover{border-color:var(--accent);color:var(--accent)}.card-body{padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:24px}.section{background:var(--bg-card);border-radius:12px;padding:16px}.section-title{font-size:12px;font-weight:600;color:var(--text-muted);text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:8px}.section-title::before{content:'';width:4px;height:14px;background:var(--accent);border-radius:2px}.field{margin-bottom:12px}.field:last-child{margin-bottom:0}.field-label{font-size:11px;color:var(--text-muted);margin-bottom:4px}.field-value{background:var(--bg-input);border:1px solid transparent;border-radius:8px;padding:10px 12px;color:var(--text-primary);font-size:14px;width:100%}.field-value:hover{border-color:var(--border)}.field-value:focus{outline:none;border-color:var(--accent)}select.field-value{cursor:pointer}.contact-row{display:flex;gap:8px;margin-bottom:8px}.contact-row input{flex:1}.copyable{cursor:pointer}.copyable.copied{background:rgba(52,211,153,.2)!important;border-color:var(--success)!important}.remove-btn{background:var(--bg-input);border:none;color:var(--text-muted);width:36px;height:36px;border-radius:8px;cursor:pointer;font-size:14px}.remove-btn:hover{background:var(--danger);color:white}.add-field-btn{background:transparent;border:1px dashed var(--border);color:var(--text-muted);padding:8px 12px;border-radius:8px;cursor:pointer;font-size:13px;width:100%;margin-top:8px}.add-field-btn:hover{border-color:var(--accent);color:var(--accent)}.toggle-container{display:flex;align-items:center;gap:12px}.toggle{width:50px;height:26px;background:var(--bg-input);border-radius:13px;cursor:pointer;position:relative;transition:background .3s}.toggle.active{background:var(--success)}.toggle::after{content:'';position:absolute;width:20px;height:20px;background:white;border-radius:50%;top:3px;left:3px;transition:transform .3s}.toggle.active::after{transform:translateX(24px)}.toggle-label{font-size:14px;color:var(--text-secondary)}.date-picker{position:relative}.date-display{background:var(--bg-input);border:1px solid transparent;border-radius:8px;padding:10px 12px;color:var(--text-primary);font-size:14px;cursor:pointer;display:flex;justify-content:space-between}.date-display:hover{border-color:var(--border)}.calendar-popup{position:absolute;top:100%;left:0;margin-top:8px;background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:16px;z-index:100;box-shadow:0 10px 40px rgba(0,0,0,.4);display:none;width:340px}.calendar-popup.active{display:block}.calendar-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.calendar-nav{background:var(--bg-input);border:none;color:var(--text-primary);width:42px;height:36px;border-radius:8px;cursor:pointer;font-size:15px;font-weight:600;min-width:42px}.calendar-nav:hover{background:var(--accent)}.calendar-weekdays,.calendar-days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.calendar-weekday{text-align:center;font-size:11px;color:var(--text-muted);padding:4px}.calendar-day{text-align:center;padding:8px;border-radius:8px;cursor:pointer;font-size:13px}.calendar-day:hover{background:var(--bg-input)}.calendar-day.selected{background:var(--accent);color:white}.calendar-day.other-month{color:var(--text-muted)}.time-picker{position:relative}.time-popup{position:absolute;top:100%;left:0;margin-top:8px;background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:16px;z-index:100;box-shadow:0 10px 40px rgba(0,0,0,.4);display:none;width:340px;gap:16px}.time-popup.active{display:flex}.time-column{flex:1;max-height:240px;overflow-y:auto}.time-column-label{font-size:11px;color:var(--text-muted);text-align:center;margin-bottom:8px}.time-option{padding:10px 8px;text-align:center;border-radius:6px;cursor:pointer;font-size:15px}.time-option:hover{background:var(--bg-input)}.time-option.selected{background:var(--accent);color:white}.notes-section{grid-column:1/-1}.notes-list{max-height:200px;overflow-y:auto;margin-bottom:12px}.note-item{background:var(--bg-input);border-radius:8px;padding:12px;margin-bottom:8px;position:relative;border-left:3px solid transparent}.note-item.pinned{border-left-color:var(--warning);background:rgba(251,191,36,.1)}.note-item:hover .note-actions{opacity:1}.note-text{font-size:14px;margin-bottom:6px}.note-text.editing{background:var(--bg-secondary);padding:8px;border-radius:6px;border:1px solid var(--accent);outline:none}.note-meta{font-size:11px;color:var(--text-muted)}.note-actions{position:absolute;top:10px;right:10px;display:flex;gap:4px;opacity:0;transition:opacity .2s}.note-action-btn{background:var(--bg-secondary);border:none;color:var(--text-muted);width:28px;height:28px;border-radius:6px;cursor:pointer;font-size:12px}.note-action-btn:hover{color:var(--text-primary)}.note-action-btn.pinned{color:var(--warning)}.note-action-btn.delete:hover{background:var(--danger);color:white}.note-input-wrapper{display:flex;gap:8px}.note-input{flex:1;background:var(--bg-input);border:1px solid var(--border);border-radius:8px;padding:12px;color:var(--text-primary);font-size:14px;resize:none;font-family:inherit}.note-input:focus{outline:none;border-color:var(--accent)}.note-send-btn{background:var(--accent);border:none;color:white;padding:12px 20px;border-radius:8px;cursor:pointer;font-weight:600}.note-send-btn:hover{background:var(--accent-hover)}.card-footer{padding:16px 24px;background:var(--bg-card);border-top:1px solid var(--border);display:flex;justify-content:space-between}.footer-btn{background:var(--bg-input);border:1px solid var(--border);color:var(--text-secondary);padding:10px 16px;border-radius:8px;cursor:pointer;font-size:13px}.footer-btn:hover{border-color:var(--accent);color:var(--accent)}.footer-btn-primary{background:var(--accent);border-color:var(--accent);color:white}.footer-btn-primary:hover{background:var(--accent-hover)}.copy-toast,.save-indicator{position:fixed;background:var(--success);color:white;padding:12px 20px;border-radius:8px;opacity:0;transition:all .3s;z-index:1000}.copy-toast{bottom:20px;right:20px;transform:translateY(20px)}.save-indicator{top:20px;right:20px;transform:translateY(-20px)}.copy-toast.show,.save-indicator.show{opacity:1;transform:translateY(0)}.save-indicator.error{background:var(--danger)}.confirm-modal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:2000}.confirm-modal.active{display:flex}.confirm-box{background:var(--bg-secondary);border-radius:16px;padding:24px;max-width:400px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.5)}.confirm-icon{font-size:48px;margin-bottom:16px}.confirm-title{font-size:18px;font-weight:600;margin-bottom:8px}.confirm-text{color:var(--text-secondary);margin-bottom:24px;font-size:14px}.confirm-buttons{display:flex;gap:12px;justify-content:center}.confirm-btn{padding:12px 24px;border-radius:8px;border:none;cursor:pointer;font-size:14px;font-weight:600}.confirm-btn-cancel{background:var(--bg-input);color:var(--text-primary)}.confirm-btn-cancel:hover{background:var(--border)}.confirm-btn-danger{background:var(--danger);color:white}.confirm-btn-danger:hover{background:#ef5350}::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+        .tag-autocomplete{position:relative;display:inline-block}
+        .tag-search-input{background:var(--bg-input);border:2px dashed var(--border);color:var(--text-primary);padding:6px 14px;border-radius:16px;font-size:12px;width:180px;outline:none}
+        .tag-search-input:focus{border-color:var(--accent)}
+        .tag-search-input::placeholder{color:var(--text-muted)}
+        .tag-dropdown{position:absolute;top:100%;left:0;margin-top:4px;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;max-height:250px;overflow-y:auto;min-width:280px;z-index:100;box-shadow:0 10px 40px rgba(0,0,0,.4);display:none}
+        .tag-dropdown.active{display:block}
+        .tag-option{padding:10px 14px;cursor:pointer;font-size:13px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between}
+        .tag-option:last-child{border-bottom:none}
+        .tag-option:hover{background:var(--bg-input)}
+        .tag-option-name{color:var(--text-primary)}
+        .tag-option-count{color:var(--text-muted);font-size:11px}
+        .tag-dropdown-empty{padding:12px 14px;color:var(--text-muted);font-size:13px;text-align:center}
+    </style>
+</head>
+<body>
+    <!-- Ð›Ð¾Ð°Ð´ÐµÑ€ Ð¿Ñ€Ð¸ Ð·Ð°Ð³Ñ€ÑƒÐ·ÐºÐµ -->
+    <div class="loading-container" id="loadingContainer">
+        <div class="spinner"></div>
+        <div>Ð—Ð°Ð³Ñ€ÑƒÐ·ÐºÐ° ÑÐ´ÐµÐ»ÐºÐ¸...</div>
+        <div class="error-msg" id="errorMsg" style="display:none"></div>
+    </div>
+
+    <!-- ÐšÐ°Ñ€Ñ‚Ð¾Ñ‡ÐºÐ° ÑÐ´ÐµÐ»ÐºÐ¸ -->
+    <div class="card" id="leadCard">
+        <div class="card-header">
+            <div class="card-header-left">
+                <select class="status-select" id="statusSelect" onchange="saveFieldImmediately('status')"></select>
+                <input type="text" class="lead-name-input" id="leadName" placeholder="ÐÐ°Ð·Ð²Ð°Ð½Ð¸Ðµ ÑÐ´ÐµÐ»ÐºÐ¸">
+            </div>
+            <div class="card-header-right"><button class="header-btn" id="openAmoBtn">ðŸ”— AmoCRM</button></div>
+        </div>
+        <div class="tags-section"><div class="tags-label">Ð¢ÐµÐ³Ð¸</div><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><div class="tags-container" id="tagsContainer"></div><div class="tag-autocomplete"><input type="text" class="tag-search-input" id="tagSearchInput" placeholder="+ Ð”Ð¾Ð±Ð°Ð²Ð¸Ñ‚ÑŒ Ñ‚ÐµÐ³..." onfocus="showTagDropdown()" oninput="filterTags(this.value)"><div class="tag-dropdown" id="tagDropdown"></div></div></div></div>
+        <div class="card-body">
+            <div class="section">
+                <div class="section-title">Ð ÐµÐ±Ñ‘Ð½Ð¾Ðº</div>
+                <div class="field"><div class="field-label">Ð˜Ð¼Ñ</div><input type="text" class="field-value" id="childName"></div>
+                <div class="field"><div class="field-label">Ð¤Ð°Ð¼Ð¸Ð»Ð¸Ñ</div><input type="text" class="field-value" id="childLastName"></div>
+                <div class="field"><div class="field-label">Ð’Ð¾Ð·Ñ€Ð°ÑÑ‚</div><input type="number" class="field-value" id="childAge"></div>
+            </div>
+            <div class="section">
+                <div class="section-title">ÐšÐ¾Ð½Ñ‚Ð°ÐºÑ‚ (Ñ€Ð¾Ð´Ð¸Ñ‚ÐµÐ»ÑŒ)</div>
+                <div class="field"><div class="field-label">Ð˜Ð¼Ñ</div><input type="text" class="field-value" id="contactName"></div>
+                <div class="field"><div class="field-label">Ð¢ÐµÐ»ÐµÑ„Ð¾Ð½</div><div id="phonesContainer"></div><button class="add-field-btn" onclick="addPhone()">+ Ð”Ð¾Ð±Ð°Ð²Ð¸Ñ‚ÑŒ Ñ‚ÐµÐ»ÐµÑ„Ð¾Ð½</button></div>
+                <div class="field"><div class="field-label">Email</div><div id="emailsContainer"></div><button class="add-field-btn" onclick="addEmail()">+ Ð”Ð¾Ð±Ð°Ð²Ð¸Ñ‚ÑŒ email</button></div>
+                <div class="field"><div class="field-label">Ð•ÑÑ‚ÑŒ WhatsApp?</div><div class="toggle-container"><div class="toggle" id="whatsappToggle" onclick="toggleWhatsapp()"></div><span class="toggle-label" id="whatsappLabel">ÐÐµÑ‚</span></div></div>
+            </div>
+            <div class="section">
+                <div class="section-title">ÐœÐ°ÑÑ‚ÐµÑ€-ÐºÐ»Ð°ÑÑ</div>
+                <div class="field"><div class="field-label">Ð”Ð°Ñ‚Ð° ÐœÐš</div><div class="date-picker" id="datePicker"><div class="date-display" onclick="toggleCalendar()"><span id="selectedDate">â€” ÐÐµ Ð²Ñ‹Ð±Ñ€Ð°Ð½Ð¾ â€”</span><span>ðŸ“…</span></div><div class="calendar-popup" id="calendarPopup"><div class="calendar-header"><button class="calendar-nav" onclick="prevMonth()">â—€</button><span id="calendarMonth"></span><button class="calendar-nav" onclick="nextMonth()">â–¶</button></div><div class="calendar-weekdays"><div class="calendar-weekday">ÐŸÐ½</div><div class="calendar-weekday">Ð’Ñ‚</div><div class="calendar-weekday">Ð¡Ñ€</div><div class="calendar-weekday">Ð§Ñ‚</div><div class="calendar-weekday">ÐŸÑ‚</div><div class="calendar-weekday">Ð¡Ð±</div><div class="calendar-weekday">Ð’Ñ</div></div><div class="calendar-days" id="calendarDays"></div></div></div></div>
+                <div class="field"><div class="field-label">Ð’Ñ€ÐµÐ¼Ñ ÐœÐš</div><div class="time-picker" id="timePicker"><div class="date-display" onclick="toggleTimePicker()"><span id="selectedTime">â€” ÐÐµ Ð²Ñ‹Ð±Ñ€Ð°Ð½Ð¾ â€”</span><span>ðŸ•</span></div><div class="time-popup" id="timePopup"><div class="time-column"><div class="time-column-label">Ð§Ð°ÑÑ‹</div><div id="hoursColumn"></div></div><div class="time-column"><div class="time-column-label">ÐœÐ¸Ð½ÑƒÑ‚Ñ‹</div><div id="minutesColumn"></div></div></div></div></div>
+                <div class="field"><div class="field-label">ÐŸÐ»Ð¾Ñ‰Ð°Ð´ÐºÐ°</div><select class="field-value" id="mkArea" data-field-id="320185" onchange="saveSelectImmediately(this)"></select></div>
+                <div class="field"><div class="field-label">Ð Ð°Ð·Ð½Ð¸Ñ†Ð° Ñ ÐœÐ¡Ðš</div><select class="field-value" id="mskDiff" data-field-id="1283914" onchange="saveSelectImmediately(this)"></select></div>
+                <div class="field"><div class="field-label">ÐŸÑ€Ð¸Ñ‡Ð¸Ð½Ð° Ð½ÐµÐ²Ñ‹Ñ…Ð¾Ð´Ð°</div><select class="field-value" id="nonAttendanceReason" data-field-id="1307032" onchange="saveSelectImmediately(this)"></select></div>
+            </div>
+            <div class="section">
+                <div class="section-title">Ð£Ð¿Ñ€Ð°Ð²Ð»ÐµÐ½Ð¸Ðµ</div>
+                <div class="field"><div class="field-label">ÐžÑ‚Ð²ÐµÑ‚ÑÑ‚Ð²ÐµÐ½Ð½Ñ‹Ð¹</div><select class="field-value" id="responsibleUser" onchange="saveFieldImmediately('responsible')"></select></div>
+                <div class="field"><div class="field-label">ÐŸÐ¾Ð´Ñ‚Ð²ÐµÑ€Ð´Ð¸Ð» ÐÐ²Ñ‚Ð¾Ð±ÑƒÐºÐ¸Ð½Ð³</div><select class="field-value" id="autobookingConfirm" data-field-id="1307956" onchange="saveSelectImmediately(this)"></select></div>
+                <div class="field"><div class="field-label">ÐŸÑ€Ð¸Ñ‡Ð¸Ð½Ð° Ð¾Ñ‚ÐºÐ°Ð·Ð°</div><select class="field-value" id="rejectReason" data-field-id="716874" onchange="saveSelectImmediately(this)"></select></div>
+            </div>
+            <div class="section notes-section">
+                <div class="section-title">ÐŸÑ€Ð¸Ð¼ÐµÑ‡Ð°Ð½Ð¸Ñ</div>
+                <div class="notes-list" id="notesList"></div>
+                <div class="note-input-wrapper"><textarea class="note-input" id="noteInput" rows="2" placeholder="ÐÐ°Ð¿Ð¸ÑÐ°Ñ‚ÑŒ Ð¿Ñ€Ð¸Ð¼ÐµÑ‡Ð°Ð½Ð¸Ðµ..."></textarea><button class="note-send-btn" onclick="addNote()">Ð”Ð¾Ð±Ð°Ð²Ð¸Ñ‚ÑŒ</button></div>
+            </div>
+        </div>
+        <div class="card-footer">
+            <button class="footer-btn" onclick="closeCard()">âœ• Ð—Ð°ÐºÑ€Ñ‹Ñ‚ÑŒ</button>
+            <button class="footer-btn footer-btn-primary" onclick="saveChanges()">ðŸ’¾ Ð¡Ð¾Ñ…Ñ€Ð°Ð½Ð¸Ñ‚ÑŒ Ð¸Ð·Ð¼ÐµÐ½ÐµÐ½Ð¸Ñ</button>
+        </div>
+    </div>
+
+    <div class="copy-toast" id="copyToast">Ð¡ÐºÐ¾Ð¿Ð¸Ñ€Ð¾Ð²Ð°Ð½Ð¾!</div>
+    <div class="save-indicator" id="saveIndicator">Ð¡Ð¾Ñ…Ñ€Ð°Ð½ÐµÐ½Ð¾</div>
+    
+    <div class="confirm-modal" id="confirmModal">
+        <div class="confirm-box">
+            <div class="confirm-icon" id="confirmIcon">âš ï¸</div>
+            <div class="confirm-title" id="confirmTitle">ÐŸÐ¾Ð´Ñ‚Ð²ÐµÑ€Ð´Ð¸Ñ‚Ðµ Ð´ÐµÐ¹ÑÑ‚Ð²Ð¸Ðµ</div>
+            <div class="confirm-text" id="confirmText">Ð’Ñ‹ ÑƒÐ²ÐµÑ€ÐµÐ½Ñ‹?</div>
+            <div class="confirm-buttons">
+                <button class="confirm-btn confirm-btn-cancel" onclick="closeConfirm()">ÐžÑ‚Ð¼ÐµÐ½Ð°</button>
+                <button class="confirm-btn confirm-btn-danger" id="confirmAction">Ð£Ð´Ð°Ð»Ð¸Ñ‚ÑŒ</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentLeadId=null,currentContactId=null,currentPipelineId=null,leadData=null,currentUser=null,currentTags=[],pipelines=null,managers=null,allTags=[];
+        let viewDate=new Date(),selectedDateValue=null,selectedHour=null,selectedMinute=null,confirmCallback=null;
+        const months=['Ð¯Ð½Ð²Ð°Ñ€ÑŒ','Ð¤ÐµÐ²Ñ€Ð°Ð»ÑŒ','ÐœÐ°Ñ€Ñ‚','ÐÐ¿Ñ€ÐµÐ»ÑŒ','ÐœÐ°Ð¹','Ð˜ÑŽÐ½ÑŒ','Ð˜ÑŽÐ»ÑŒ','ÐÐ²Ð³ÑƒÑÑ‚','Ð¡ÐµÐ½Ñ‚ÑÐ±Ñ€ÑŒ','ÐžÐºÑ‚ÑÐ±Ñ€ÑŒ','ÐÐ¾ÑÐ±Ñ€ÑŒ','Ð”ÐµÐºÐ°Ð±Ñ€ÑŒ'];
+
+        // ÐŸÐ¾Ð»ÑƒÑ‡Ð°ÐµÐ¼ lead_id Ð¸Ð· URL Ð¿Ð°Ñ€Ð°Ð¼ÐµÑ‚Ñ€Ð°
+        const urlParams = new URLSearchParams(window.location.search);
+        const leadIdFromUrl = urlParams.get('lead_id');
+
+        // ÐÐ²Ñ‚Ð¾Ð·Ð°Ð³Ñ€ÑƒÐ·ÐºÐ° Ð¿Ñ€Ð¸ Ð¾Ñ‚ÐºÑ€Ñ‹Ñ‚Ð¸Ð¸
+        window.onload = async () => {
+            if (!leadIdFromUrl) {
+                showError('Не указан ID сделки');
+                return;
+            }
+            await Promise.all([
+                loadDictionaries(),
+                loadLeadData(leadIdFromUrl)
+            ]);
+            if (leadData) {
+                populateCard(leadData);
+                document.getElementById('loadingContainer').style.display='none';
+                document.getElementById('leadCard').classList.add('active');
+            }
+        };
+
+        async function loadDictionaries(){
+            try{
+                const[pR,mR,uR,tR]=await Promise.all([
+                    fetch('/api/pipelines'),
+                    fetch('/api/managers'),
+                    fetch('/api/current_user'),
+                    fetch('/api/tags')
+                ]);
+                if(pR.ok)pipelines=await pR.json();
+                if(mR.ok)managers=await mR.json();
+                if(uR.ok)currentUser=await uR.json();
+                if(tR.ok){const data=await tR.json();allTags=data.tags||[];}
+            }catch(e){console.error(e);}
+        }
+
+        function showConfirm(t,txt,icon,cb){
+            document.getElementById('confirmTitle').textContent=t;
+            document.getElementById('confirmText').textContent=txt;
+            document.getElementById('confirmIcon').textContent=icon;
+            confirmCallback=cb;
+            document.getElementById('confirmModal').classList.add('active');
+        }
+        function closeConfirm(){document.getElementById('confirmModal').classList.remove('active');confirmCallback=null;}
+        document.getElementById('confirmAction').onclick=()=>{if(confirmCallback)confirmCallback();closeConfirm();};
+
+        async function loadLeadData(leadId){
+            currentLeadId = leadId;
+            try{
+                const resp=await fetch(`/api/lead/${leadId}`);
+                const data=await resp.json();
+                if(data.error){showError(data.error);return;}
+                leadData=data;
+                currentContactId=data.contact?.id||null;
+                currentPipelineId=data.lead?.pipeline_id||null;
+            }catch(e){showError('Ошибка: '+e.message);}
+        }
+
+        async function loadLead(leadId){
+            currentLeadId = leadId;
+            try{
+                const resp=await fetch(`/api/lead/${currentLeadId}`);
+                const data=await resp.json();
+                if(data.error){showError(data.error);return;}
+                leadData=data;
+                currentContactId=data.contact?.id||null;
+                currentPipelineId=data.lead?.pipeline_id||null;
+                populateCard(data);
+                document.getElementById('loadingContainer').style.display='none';
+                document.getElementById('leadCard').classList.add('active');
+            }catch(e){showError('ÐžÑˆÐ¸Ð±ÐºÐ°: '+e.message);}
+        }
+
+        function showError(msg){
+            const el=document.getElementById('errorMsg');
+            el.textContent=msg;
+            el.style.display='block';
+        }
+
+        // Ð—Ð°ÐºÑ€Ñ‹Ñ‚Ð¸Ðµ ÐºÐ°Ñ€Ñ‚Ð¾Ñ‡ÐºÐ¸ â€” Ð¾Ñ‚Ð¿Ñ€Ð°Ð²Ð»ÑÐµÐ¼ ÑÐ¾Ð¾Ð±Ñ‰ÐµÐ½Ð¸Ðµ Ñ€Ð¾Ð´Ð¸Ñ‚ÐµÐ»ÑŽ
+        function closeCard(){
+            if(window.parent !== window){
+                window.parent.postMessage('closeLeadCard', '*');
+            } else {
+                window.close();
+            }
+        }
+
+        async function populateCard(data){
+            const lead=data.lead,contact=data.contact,notes=data.notes||[];
+            document.getElementById('leadName').value=lead.name||'';
+            document.getElementById('openAmoBtn').onclick=()=>window.open(`https://kodland.amocrm.ru/leads/detail/${currentLeadId}`,'_blank');
+            await populateStatuses(lead.pipeline_id,lead.status_id);
+            currentTags=lead._embedded?.tags||[];populateTags(currentTags);
+            const cf=lead.custom_fields_values||[];
+            setFieldValue('childName',getCustomField(cf,307273));
+            setFieldValue('childLastName',getCustomField(cf,307275));
+            setFieldValue('childAge',getCustomField(cf,307399));
+            const hasWa=getCustomField(cf,1300688);
+            const toggle=document.getElementById('whatsappToggle'),label=document.getElementById('whatsappLabel');
+            if(hasWa==='Ð”Ð°'||hasWa==='(Yes) Ð”Ð°'){toggle.classList.add('active');label.textContent='Ð”Ð°';}else{toggle.classList.remove('active');label.textContent='ÐÐµÑ‚';}
+            const mkDt=getCustomField(cf,1299602);
+            if(mkDt){const dt=new Date(mkDt*1000);selectedDateValue=dt;selectedHour=dt.getHours();selectedMinute=dt.getMinutes();document.getElementById('selectedDate').textContent=formatDate(dt);document.getElementById('selectedTime').textContent=`${selectedHour.toString().padStart(2,'0')}:${selectedMinute.toString().padStart(2,'0')}`;}
+            if(contact){document.getElementById('contactName').value=contact.name||'';populatePhones(getContactMultifield(contact,306207));populateEmails(getContactMultifield(contact,306209));}else{populatePhones([]);populateEmails([]);}
+            await populateManagers(lead.responsible_user_id);
+            await populateCustomSelect('mkArea',320185,getCustomFieldEnumId(cf,320185));
+            await populateCustomSelect('mskDiff',1283914,getCustomFieldEnumId(cf,1283914));
+            await populateCustomSelect('nonAttendanceReason',1307032,getCustomFieldEnumId(cf,1307032));
+            await populateCustomSelect('rejectReason',716874,getCustomFieldEnumId(cf,716874));
+            populateAutobooking(getCustomFieldEnumId(cf,1307956));
+            populateNotes(notes);
+        }
+
+        function getCustomField(f,id){const x=f.find(x=>x.field_id===id);return x?.values?.[0]?.value||null;}
+        function getCustomFieldEnumId(f,id){const x=f.find(x=>x.field_id===id);return x?.values?.[0]?.enum_id||null;}
+        function getContactMultifield(c,id){return c.custom_fields_values?.find(x=>x.field_id===id)?.values||[];}
+        function setFieldValue(id,v){const el=document.getElementById(id);if(el)el.value=v||'';}
+        function formatDate(d){return `${d.getDate()} ${months[d.getMonth()].toLowerCase()} ${d.getFullYear()}`;}
+
+        async function saveSelectImmediately(sel){
+            const data={pipeline_id:currentPipelineId,custom_fields:{}};
+            data.custom_fields[sel.dataset.fieldId]=sel.value;
+            try{const r=await fetch(`/api/lead/${currentLeadId}/update`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});showSaveIndicator(r.ok?'Ð¡Ð¾Ñ…Ñ€Ð°Ð½ÐµÐ½Ð¾':'ÐžÑˆÐ¸Ð±ÐºÐ°',!r.ok);}catch(e){showSaveIndicator('ÐžÑˆÐ¸Ð±ÐºÐ° ÑÐµÑ‚Ð¸',true);}
+        }
+        async function saveFieldImmediately(f){
+            const data={pipeline_id:currentPipelineId};
+            if(f==='status')data.status_id=document.getElementById('statusSelect').value;
+            else if(f==='responsible')data.responsible_user_id=document.getElementById('responsibleUser').value;
+            try{const r=await fetch(`/api/lead/${currentLeadId}/update`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});showSaveIndicator(r.ok?'Ð¡Ð¾Ñ…Ñ€Ð°Ð½ÐµÐ½Ð¾':'ÐžÑˆÐ¸Ð±ÐºÐ°',!r.ok);}catch(e){showSaveIndicator('ÐžÑˆÐ¸Ð±ÐºÐ° ÑÐµÑ‚Ð¸',true);}
+        }
+
+        async function populateStatuses(pId,sId){
+            const sel=document.getElementById('statusSelect');sel.innerHTML='';
+            if(!pipelines)await loadDictionaries();
+            const p=pipelines?._embedded?.pipelines?.find(x=>x.id===pId);
+            p?._embedded?.statuses?.forEach(s=>{const o=document.createElement('option');o.value=s.id;o.textContent=s.name;o.selected=s.id===sId;sel.appendChild(o);});
+        }
+
+        function populateTags(tags){
+            const c=document.getElementById('tagsContainer');c.innerHTML='';
+            tags.forEach(t=>{const s=document.createElement('span');s.className='tag';s.dataset.id=t.id;s.innerHTML=`${t.name} <span class="tag-remove" onclick="removeTag(${t.id})">Ã—</span>`;c.appendChild(s);});
+        }
+        async function removeTag(id){
+            currentTags=currentTags.filter(t=>t.id!==id);
+            populateTags(currentTags);
+            await saveTags();
+        }
+
+        function showTagDropdown(){
+            filterTags('');
+            document.getElementById('tagDropdown').classList.add('active');
+        }
+
+        function filterTags(query){
+            const dropdown=document.getElementById('tagDropdown');
+            const q=query.toLowerCase().trim();
+            const existingIds=currentTags.map(t=>t.id);
+            let filtered=allTags.filter(t=>!existingIds.includes(t.id));
+            if(q)filtered=filtered.filter(t=>t.name.toLowerCase().includes(q));
+            if(filtered.length>0){
+                dropdown.innerHTML=filtered.slice(0,20).map(t=>
+                    `<div class="tag-option" onclick="addTag(${t.id},'${t.name.replace(/'/g,"\\'")}')">
+                        <span class="tag-option-name">${t.name}</span>
+                        <span class="tag-option-count">${t.total||0}</span>
+                    </div>`
+                ).join('');
+            }else{
+                dropdown.innerHTML='<div class="tag-dropdown-empty">ÐÐµ Ð½Ð°Ð¹Ð´ÐµÐ½Ð¾</div>';
+            }
+        }
+
+        async function addTag(id,name){
+            currentTags.push({id:id,name:name});
+            populateTags(currentTags);
+            document.getElementById('tagSearchInput').value='';
+            document.getElementById('tagDropdown').classList.remove('active');
+            await saveTags();
+        }
+
+        async function saveTags(){
+            try{
+                const r=await fetch(`/api/lead/${currentLeadId}/tags`,{
+                    method:'POST',
+                    headers:{'Content-Type':'application/json'},
+                    body:JSON.stringify({tags:currentTags})
+                });
+                showSaveIndicator(r.ok?'Ð¢ÐµÐ³Ð¸ ÑÐ¾Ñ…Ñ€Ð°Ð½ÐµÐ½Ñ‹':'ÐžÑˆÐ¸Ð±ÐºÐ°',!r.ok);
+            }catch(e){
+                showSaveIndicator('ÐžÑˆÐ¸Ð±ÐºÐ° ÑÐµÑ‚Ð¸',true);
+            }
+        }
+
+        function populatePhones(phones){const c=document.getElementById('phonesContainer');c.innerHTML='';if(!phones.length)addPhoneRow(c,'');else phones.forEach(p=>addPhoneRow(c,p.value));}
+        function addPhoneRow(c,v){const r=document.createElement('div');r.className='contact-row';r.innerHTML=`<input type="text" class="field-value copyable" value="${v||''}" onclick="copyField(this)" placeholder="+7..."><button class="remove-btn" onclick="confirmRemoveRow(this,'Ñ‚ÐµÐ»ÐµÑ„Ð¾Ð½')">ðŸ—‘</button>`;c.appendChild(r);}
+        function addPhone(){addPhoneRow(document.getElementById('phonesContainer'),'');}
+        function populateEmails(emails){const c=document.getElementById('emailsContainer');c.innerHTML='';if(!emails.length)addEmailRow(c,'');else emails.forEach(e=>addEmailRow(c,e.value));}
+        function addEmailRow(c,v){const r=document.createElement('div');r.className='contact-row';r.innerHTML=`<input type="email" class="field-value copyable" value="${v||''}" onclick="copyField(this)" placeholder="email@..."><button class="remove-btn" onclick="confirmRemoveRow(this,'email')">ðŸ—‘</button>`;c.appendChild(r);}
+        function addEmail(){addEmailRow(document.getElementById('emailsContainer'),'');}
+        function confirmRemoveRow(btn,type){const inp=btn.parentElement.querySelector('input');if(!inp.value){removeRowActual(btn);return;}showConfirm(`Ð£Ð´Ð°Ð»Ð¸Ñ‚ÑŒ ${type}?`,`"${inp.value}" Ð±ÑƒÐ´ÐµÑ‚ ÑƒÐ´Ð°Ð»Ñ‘Ð½`,'ðŸ—‘ï¸',()=>removeRowActual(btn));}
+        function removeRowActual(btn){const c=btn.parentElement.parentElement;if(c.children.length>1)btn.parentElement.remove();else btn.parentElement.querySelector('input').value='';}
+        function copyField(inp){if(!inp.value)return;navigator.clipboard.writeText(inp.value);inp.classList.add('copied');showToast('Ð¡ÐºÐ¾Ð¿Ð¸Ñ€Ð¾Ð²Ð°Ð½Ð¾!');setTimeout(()=>inp.classList.remove('copied'),1500);}
+        function showToast(msg){const t=document.getElementById('copyToast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000);}
+
+        async function toggleWhatsapp(){
+            const t=document.getElementById('whatsappToggle'),l=document.getElementById('whatsappLabel');
+            t.classList.toggle('active');const a=t.classList.contains('active');l.textContent=a?'Ð”Ð°':'ÐÐµÑ‚';
+            try{const r=await fetch(`/api/lead/${currentLeadId}/update`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pipeline_id:currentPipelineId,custom_fields:{'1300688':a?'1353868':'1353870'}})});showSaveIndicator(r.ok?'Ð¡Ð¾Ñ…Ñ€Ð°Ð½ÐµÐ½Ð¾':'ÐžÑˆÐ¸Ð±ÐºÐ°',!r.ok);}catch(e){showSaveIndicator('ÐžÑˆÐ¸Ð±ÐºÐ° ÑÐµÑ‚Ð¸',true);}
+        }
+
+        async function populateManagers(curId){
+            const sel=document.getElementById('responsibleUser');sel.innerHTML='<option>â€” Ð—Ð°Ð³Ñ€ÑƒÐ·ÐºÐ°... â€”</option>';
+            if(!managers)await loadDictionaries();sel.innerHTML='';
+            let list=[];
+            if(managers?.managers){
+                const m=managers.managers;
+                for(const id in m){
+                    const u=m[id];
+                    if(u.active)list.push({id:u.id,name:u.option||u.title||'ID: '+u.id});
+                }
+            }
+            else if(managers?._embedded?.users)list=managers._embedded.users.map(u=>({id:u.id,name:u.name}));
+            list.sort((a,b)=>a.name.localeCompare(b.name));
+            list.forEach(u=>{const o=document.createElement('option');o.value=u.id;o.textContent=u.name;o.selected=String(u.id)===String(curId);sel.appendChild(o);});
+        }
+        function populateAutobooking(enumId){const s=document.getElementById('autobookingConfirm');s.innerHTML='<option value="">â€” ÐÐµ Ð²Ñ‹Ð±Ñ€Ð°Ð½Ð¾ â€”</option>';if(currentUser){const o=document.createElement('option');o.value=enumId||'';o.textContent='Ðœ1 Ð˜Ð²Ð°Ð½Ð¾Ð²Ð° ÐÐ»Ð¸Ð½Ð°';o.selected=!!enumId;s.appendChild(o);}}
+
+        async function populateCustomSelect(selId,fieldId,enumId){
+            const sel=document.getElementById(selId);sel.innerHTML='<option>â€” Ð—Ð°Ð³Ñ€ÑƒÐ·ÐºÐ°... â€”</option>';
+            try{const r=await fetch(`/api/custom_field/${fieldId}`);if(!r.ok){sel.innerHTML='<option>â€” ÐžÑˆÐ¸Ð±ÐºÐ° â€”</option>';return;}
+            const d=await r.json();sel.innerHTML='<option value="">â€” ÐÐµ Ð²Ñ‹Ð±Ñ€Ð°Ð½Ð¾ â€”</option>';
+            (d.enums||[]).forEach(e=>{const o=document.createElement('option');o.value=e.id;o.textContent=e.value;o.selected=e.id===enumId;sel.appendChild(o);});}catch(e){sel.innerHTML='<option>â€” ÐžÑˆÐ¸Ð±ÐºÐ° â€”</option>';}
+        }
+
+        function populateNotes(notes){
+            const c=document.getElementById('notesList');c.innerHTML='';
+            notes.sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0)||b.created_at-a.created_at);
+            notes.forEach(n=>{
+                if(n.note_type!=='common')return;
+                const txt=n.params?.text||'',dt=new Date(n.created_at*1000),pin=n.pinned||false;
+                const d=document.createElement('div');d.className=`note-item ${pin?'pinned':''}`;d.dataset.id=n.id;
+                d.innerHTML=`<div class="note-text">${escapeHtml(txt)}</div><div class="note-meta">${formatNoteDate(dt)}</div><div class="note-actions"><button class="note-action-btn ${pin?'pinned':''}" onclick="togglePin(this,${n.id})">ðŸ“Œ</button><button class="note-action-btn" onclick="editNoteUI(this)">âœï¸</button><button class="note-action-btn delete" onclick="deleteNoteUI(this,${n.id})">ðŸ—‘</button></div>`;
+                c.appendChild(d);
+            });
+        }
+        function escapeHtml(t){const d=document.createElement('div');d.textContent=t;return d.innerHTML;}
+        function formatNoteDate(d){const now=new Date(),t=`${d.getHours().toString().padStart(2,'0')}:${d.getMinutes().toString().padStart(2,'0')}`;return d.toDateString()===now.toDateString()?`Ð¡ÐµÐ³Ð¾Ð´Ð½Ñ ${t}`:`${d.getDate()}.${(d.getMonth()+1).toString().padStart(2,'0')} ${t}`;}
+
+        async function addNote(){
+            const inp=document.getElementById('noteInput'),txt=inp.value.trim();if(!txt)return;
+            try{const r=await fetch(`/api/lead/${currentLeadId}/note`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:txt})});
+            if(r.ok){const res=await r.json();inp.value='';const c=document.getElementById('notesList'),d=document.createElement('div');d.className='note-item';d.dataset.id=res.response?.note?.id||'';
+            d.innerHTML=`<div class="note-text">${escapeHtml(txt)}</div><div class="note-meta">Ð¡ÐµÐ¹Ñ‡Ð°Ñ</div><div class="note-actions"><button class="note-action-btn" onclick="togglePin(this,${res.response?.note?.id})">ðŸ“Œ</button><button class="note-action-btn" onclick="editNoteUI(this)">âœï¸</button><button class="note-action-btn delete" onclick="deleteNoteUI(this,${res.response?.note?.id})">ðŸ—‘</button></div>`;
+            c.insertBefore(d,c.firstChild);showSaveIndicator('Ð”Ð¾Ð±Ð°Ð²Ð»ÐµÐ½Ð¾');}}catch(e){showSaveIndicator('ÐžÑˆÐ¸Ð±ÐºÐ°',true);}
+        }
+        function deleteNoteUI(btn,id){
+            const item=btn.closest('.note-item'),txt=item.querySelector('.note-text').textContent;
+            showConfirm('Ð£Ð´Ð°Ð»Ð¸Ñ‚ÑŒ?',txt.length>50?txt.slice(0,50)+'...':txt,'ðŸ—‘ï¸',async()=>{
+                try{const r=await fetch(`/api/note/${id}/delete`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lead_id:currentLeadId})});if(r.ok){item.remove();showSaveIndicator('Ð£Ð´Ð°Ð»ÐµÐ½Ð¾');}}catch(e){showSaveIndicator('ÐžÑˆÐ¸Ð±ÐºÐ°',true);}
+            });
+        }
+        async function editNoteUI(btn){
+            const item=btn.closest('.note-item'),txt=item.querySelector('.note-text');
+            if(txt.contentEditable==='true'){
+                txt.contentEditable='false';txt.classList.remove('editing');btn.textContent='âœï¸';
+                const id=item.dataset.id;if(id){try{const r=await fetch(`/api/note/${id}/edit`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lead_id:currentLeadId,text:txt.textContent})});showSaveIndicator(r.ok?'ÐžÐ±Ð½Ð¾Ð²Ð»ÐµÐ½Ð¾':'ÐžÑˆÐ¸Ð±ÐºÐ°',!r.ok);}catch(e){showSaveIndicator('ÐžÑˆÐ¸Ð±ÐºÐ° ÑÐµÑ‚Ð¸',true);}}
+            }else{txt.contentEditable='true';txt.classList.add('editing');txt.focus();btn.textContent='ðŸ’¾';}
+        }
+        async function togglePin(btn,id){
+            const item=btn.closest('.note-item'),isPinned=item.classList.contains('pinned');
+            try{const r=await fetch(`/api/note/${id}/pin`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pinned:!isPinned})});
+            if(r.ok){item.classList.toggle('pinned');btn.classList.toggle('pinned');showSaveIndicator(isPinned?'ÐžÑ‚ÐºÑ€ÐµÐ¿Ð»ÐµÐ½Ð¾':'Ð—Ð°ÐºÑ€ÐµÐ¿Ð»ÐµÐ½Ð¾');}}catch(e){showSaveIndicator('ÐžÑˆÐ¸Ð±ÐºÐ°',true);}
+        }
+
+        function toggleCalendar(){document.getElementById('calendarPopup').classList.toggle('active');renderCalendar();}
+        function renderCalendar(){
+            document.getElementById('calendarMonth').textContent=`${months[viewDate.getMonth()]} ${viewDate.getFullYear()}`;
+            const daysEl=document.getElementById('calendarDays'),firstDay=new Date(viewDate.getFullYear(),viewDate.getMonth(),1),lastDay=new Date(viewDate.getFullYear(),viewDate.getMonth()+1,0);
+            let startDay=firstDay.getDay()-1;if(startDay<0)startDay=6;let html='';
+            const prevLast=new Date(viewDate.getFullYear(),viewDate.getMonth(),0);
+            for(let i=startDay-1;i>=0;i--)html+=`<div class="calendar-day other-month">${prevLast.getDate()-i}</div>`;
+            for(let i=1;i<=lastDay.getDate();i++){const isSelected=selectedDateValue&&selectedDateValue.getDate()===i&&selectedDateValue.getMonth()===viewDate.getMonth()&&selectedDateValue.getFullYear()===viewDate.getFullYear();html+=`<div class="calendar-day ${isSelected?'selected':''}" onclick="selectDate(${i})">${i}</div>`;}
+            daysEl.innerHTML=html;
+        }
+        function prevMonth(){viewDate.setMonth(viewDate.getMonth()-1);renderCalendar();}
+        function nextMonth(){viewDate.setMonth(viewDate.getMonth()+1);renderCalendar();}
+        function selectDate(day){selectedDateValue=new Date(viewDate.getFullYear(),viewDate.getMonth(),day);document.getElementById('selectedDate').textContent=formatDate(selectedDateValue);document.getElementById('calendarPopup').classList.remove('active');}
+
+        function toggleTimePicker(){document.getElementById('timePopup').classList.toggle('active');renderTimePicker();}
+        function renderTimePicker(){
+            let h='';for(let i=0;i<24;i++)h+=`<div class="time-option ${i===selectedHour?'selected':''}" onclick="selectHour(${i})">${i.toString().padStart(2,'0')}</div>`;
+            document.getElementById('hoursColumn').innerHTML=h;
+            let m='';for(let i=0;i<60;i+=5)m+=`<div class="time-option ${i===selectedMinute?'selected':''}" onclick="selectMinute(${i})">${i.toString().padStart(2,'0')}</div>`;
+            document.getElementById('minutesColumn').innerHTML=m;
+        }
+        function selectHour(h){selectedHour=h;updateTimeDisplay();renderTimePicker();}
+        function selectMinute(m){selectedMinute=m;updateTimeDisplay();document.getElementById('timePopup').classList.remove('active');}
+        function updateTimeDisplay(){if(selectedHour!==null)document.getElementById('selectedTime').textContent=`${selectedHour.toString().padStart(2,'0')}:${(selectedMinute||0).toString().padStart(2,'0')}`;}
+
+        async function saveChanges(){
+            const data={name:document.getElementById('leadName').value,pipeline_id:currentPipelineId,custom_fields:{'307273':document.getElementById('childName').value,'307275':document.getElementById('childLastName').value,'307399':document.getElementById('childAge').value}};
+            if(selectedDateValue&&selectedHour!==null){const dt=new Date(selectedDateValue);dt.setHours(selectedHour,selectedMinute||0,0,0);data.custom_fields['1299602']=Math.floor(dt.getTime()/1000);}
+            try{const r=await fetch(`/api/lead/${currentLeadId}/update`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});showSaveIndicator(r.ok?'Ð¡Ð¾Ñ…Ñ€Ð°Ð½ÐµÐ½Ð¾!':'ÐžÑˆÐ¸Ð±ÐºÐ°',!r.ok);}catch(e){showSaveIndicator('ÐžÑˆÐ¸Ð±ÐºÐ° ÑÐµÑ‚Ð¸',true);}
+            if(currentContactId)await saveContact();
+        }
+        async function saveContact(){
+            const phones=[],emails=[];
+            document.querySelectorAll('#phonesContainer input').forEach(inp=>{if(inp.value)phones.push({value:inp.value,enum_id:602721});});
+            document.querySelectorAll('#emailsContainer input').forEach(inp=>{if(inp.value)emails.push({value:inp.value,enum_id:602733});});
+            try{await fetch(`/api/contact/${currentContactId}/update`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lead_id:currentLeadId,first_name:document.getElementById('contactName').value,phones,emails})});}catch(e){console.error(e);}
+        }
+        function showSaveIndicator(msg,isError=false){const el=document.getElementById('saveIndicator');el.textContent=msg;el.classList.toggle('error',isError);el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2500);}
+        
+        document.addEventListener('click',e=>{
+            if(!e.target.closest('#datePicker'))document.getElementById('calendarPopup').classList.remove('active');
+            if(!e.target.closest('#timePicker'))document.getElementById('timePopup').classList.remove('active');
+            if(!e.target.closest('.tag-autocomplete'))document.getElementById('tagDropdown').classList.remove('active');
+        });
+    </script>
+</body>
+</html>

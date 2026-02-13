@@ -1,0 +1,987 @@
+[
+  {
+    "id": 307273,
+    "name": "(Child Name) Имя Ребенка",
+    "type": "text"
+  },
+  {
+    "id": 307275,
+    "name": "(Child Last name) Фамилия Ребенка",
+    "type": "text"
+  },
+  {
+    "id": 307355,
+    "name": "(MK Date) Дата МК",
+    "type": "date"
+  },
+  {
+    "id": 307399,
+    "name": "(Child Age) Возраст ребенка",
+    "type": "numeric"
+  },
+  {
+    "id": 307415,
+    "name": "(Date of 1-st lesson) Дата первого занятия",
+    "type": "date"
+  },
+  {
+    "id": 307511,
+    "name": "(Reason of reserve) Причина переноса в резерв",
+    "type": "text"
+  },
+  {
+    "id": 310321,
+    "name": "(MK Time) Время МК",
+    "type": "text"
+  },
+  {
+    "id": 310803,
+    "name": "UTM_SOURCE",
+    "type": "textarea"
+  },
+  {
+    "id": 310805,
+    "name": "UTM_MEDIUM",
+    "type": "textarea"
+  },
+  {
+    "id": 310807,
+    "name": "UTM_CAMPAIGN",
+    "type": "textarea"
+  },
+  {
+    "id": 310809,
+    "name": "UTM_CONTENT",
+    "type": "textarea"
+  },
+  {
+    "id": 310811,
+    "name": "UTM_TERM",
+    "type": "textarea"
+  },
+  {
+    "id": 318535,
+    "name": "(Comments) Комментарии",
+    "type": "text"
+  },
+  {
+    "id": 320185,
+    "name": "(MK Area) Площадка МК",
+    "type": "select"
+  },
+  {
+    "id": 320311,
+    "name": "(Time of 1-st lesson) Время первого занятия",
+    "type": "text"
+  },
+  {
+    "id": 320313,
+    "name": "(Lesson Area) Адрес площадки",
+    "type": "select"
+  },
+  {
+    "id": 394425,
+    "name": "(Group) Группа",
+    "type": "text"
+  },
+  {
+    "id": 583009,
+    "name": "(Monthly tuition) Ежемесячная сумма",
+    "type": "numeric"
+  },
+  {
+    "id": 647723,
+    "name": "(Login) Логин REPL",
+    "type": "text"
+  },
+  {
+    "id": 647725,
+    "name": "(Password) Пароль REPL",
+    "type": "text"
+  },
+  {
+    "id": 665817,
+    "name": "(Payment link) Ссылка на оплату",
+    "type": "text"
+  },
+  {
+    "id": 680229,
+    "name": "UTM_REFERRER",
+    "type": "textarea"
+  },
+  {
+    "id": 682089,
+    "name": "(Date of birth) Дата рождения",
+    "type": "date"
+  },
+  {
+    "id": 701443,
+    "name": "Link Tech.",
+    "type": "text"
+  },
+  {
+    "id": 701569,
+    "name": "Sum Tech.",
+    "type": "numeric"
+  },
+  {
+    "id": 702085,
+    "name": "GA_CLIENTID1",
+    "type": "textarea"
+  },
+  {
+    "id": 703263,
+    "name": "TIME_OPEN",
+    "type": "textarea"
+  },
+  {
+    "id": 703859,
+    "name": "CONSULTATION",
+    "type": "textarea"
+  },
+  {
+    "id": 711994,
+    "name": "(Demand) Потребность",
+    "type": "select"
+  },
+  {
+    "id": 712108,
+    "name": "(Child's phone )Тел. Ребенка",
+    "type": "numeric"
+  },
+  {
+    "id": 716280,
+    "name": "(Course) Курс",
+    "type": "select"
+  },
+  {
+    "id": 716820,
+    "name": "ЦОВ: Привлечен кампанией исходящего обзвона",
+    "type": "text"
+  },
+  {
+    "id": 716822,
+    "name": "ЦОВ: Идентификатор кампании исходящего обзвона",
+    "type": "text"
+  },
+  {
+    "id": 716824,
+    "name": "ЦОВ: Идентификатор контакта",
+    "type": "text"
+  },
+  {
+    "id": 716874,
+    "name": "(Reason of reject) Причина отказа",
+    "type": "select"
+  },
+  {
+    "id": 1274934,
+    "name": "COOKIES",
+    "type": "textarea"
+  },
+  {
+    "id": 1281830,
+    "name": "(Number of missed calls) Кол-во недозвонов",
+    "type": "numeric"
+  },
+  {
+    "id": 1281832,
+    "name": "Дата послед. касания",
+    "type": "date_time"
+  },
+  {
+    "id": 1282056,
+    "name": "(Сurrency) Валюта",
+    "type": "select"
+  },
+  {
+    "id": 1282490,
+    "name": "(Timezone) Час. пояс",
+    "type": "select"
+  },
+  {
+    "id": 1282954,
+    "name": "ADMITAD_UID",
+    "type": "text"
+  },
+  {
+    "id": 1283914,
+    "name": "(Difference from MSK) Разница с МСК",
+    "type": "select"
+  },
+  {
+    "id": 1291294,
+    "name": "Оценка лида",
+    "type": "numeric"
+  },
+  {
+    "id": 1296906,
+    "name": "(Certificate sent) Сертификат отправлен",
+    "type": "checkbox"
+  },
+  {
+    "id": 1297388,
+    "name": "(Student link) Ссылка на ученика в бэкофисе",
+    "type": "text"
+  },
+  {
+    "id": 1298778,
+    "name": "Child gender",
+    "type": "select"
+  },
+  {
+    "id": 1299572,
+    "name": "(Previous course) Предыдущий курс",
+    "type": "text"
+  },
+  {
+    "id": 1299574,
+    "name": "(Confirmed TC 1 hour prior) Подтвердил МК за 1 час",
+    "type": "select"
+  },
+  {
+    "id": 1299576,
+    "name": "(Confirmed TC 24 hours prior) Подтвердил МК за 24 часа",
+    "type": "select"
+  },
+  {
+    "id": 1299602,
+    "name": "(Date and time MC) Дата и время МК",
+    "type": "date_time"
+  },
+  {
+    "id": 1299864,
+    "name": "BOOKING_ID",
+    "type": "text"
+  },
+  {
+    "id": 1300032,
+    "name": "(Call result) Результат звонка",
+    "type": "select"
+  },
+  {
+    "id": 1300172,
+    "name": "(Track) Трек",
+    "type": "select"
+  },
+  {
+    "id": 1300182,
+    "name": "Course | Курс",
+    "type": "text"
+  },
+  {
+    "id": 1300688,
+    "name": "Есть WhatsApp?",
+    "type": "select"
+  },
+  {
+    "id": 1300832,
+    "name": "Ссылка на отчёт",
+    "type": "url"
+  },
+  {
+    "id": 1300844,
+    "name": "Have comp?",
+    "type": "text"
+  },
+  {
+    "id": 1301448,
+    "name": "Zoom link",
+    "type": "text"
+  },
+  {
+    "id": 1301538,
+    "name": "region",
+    "type": "text"
+  },
+  {
+    "id": 1301602,
+    "name": "(Repeated Payment)",
+    "type": "checkbox"
+  },
+  {
+    "id": 1301768,
+    "name": "Статус звонка",
+    "type": "select"
+  },
+  {
+    "id": 1302008,
+    "name": "Manychat URL",
+    "type": "url"
+  },
+  {
+    "id": 1302186,
+    "name": "Ответственный МИМК",
+    "type": "text"
+  },
+  {
+    "id": 1302420,
+    "name": "facebook ID",
+    "type": "text"
+  },
+  {
+    "id": 1302488,
+    "name": "Сlient language",
+    "type": "text"
+  },
+  {
+    "id": 1302490,
+    "name": "Device type (from autobooking)",
+    "type": "text"
+  },
+  {
+    "id": 1302492,
+    "name": "Device browser (from autobooking)",
+    "type": "text"
+  },
+  {
+    "id": 1302494,
+    "name": "Device OS (from autobooking)",
+    "type": "text"
+  },
+  {
+    "id": 1302496,
+    "name": "Client language (from autobooking)",
+    "type": "text"
+  },
+  {
+    "id": 1302498,
+    "name": "TC sign-up time (from autobooking)",
+    "type": "date_time"
+  },
+  {
+    "id": 1302500,
+    "name": "Client city (from autobooking)",
+    "type": "text"
+  },
+  {
+    "id": 1302502,
+    "name": "Client country (from autobooking)",
+    "type": "text"
+  },
+  {
+    "id": 1302504,
+    "name": "Screen resolution (from autobooking)",
+    "type": "text"
+  },
+  {
+    "id": 1302506,
+    "name": "Client Segment (from autobooking)",
+    "type": "text"
+  },
+  {
+    "id": 1302508,
+    "name": "Memory (RAM) (from autobooking)",
+    "type": "text"
+  },
+  {
+    "id": 1302510,
+    "name": "AdBlocker (from autobooking)",
+    "type": "text"
+  },
+  {
+    "id": 1302512,
+    "name": "Client region (from autobooking)",
+    "type": "text"
+  },
+  {
+    "id": 1302528,
+    "name": "Не менять ответственного",
+    "type": "checkbox"
+  },
+  {
+    "id": 1302730,
+    "name": "Autologin link",
+    "type": "url"
+  },
+  {
+    "id": 1302752,
+    "name": "Students chat link",
+    "type": "url"
+  },
+  {
+    "id": 1302814,
+    "name": "флаг тест",
+    "type": "checkbox"
+  },
+  {
+    "id": 1303408,
+    "name": "Ref_Invited",
+    "type": "text"
+  },
+  {
+    "id": 1303410,
+    "name": "Ref_Course",
+    "type": "text"
+  },
+  {
+    "id": 1303520,
+    "name": "INPUT",
+    "type": "textarea"
+  },
+  {
+    "id": 1303568,
+    "name": "TRANID",
+    "type": "textarea"
+  },
+  {
+    "id": 1303570,
+    "name": "FORMNAME",
+    "type": "textarea"
+  },
+  {
+    "id": 1303572,
+    "name": "FORMID",
+    "type": "textarea"
+  },
+  {
+    "id": 1303574,
+    "name": "REFERER",
+    "type": "url"
+  },
+  {
+    "id": 1303576,
+    "name": "CITY",
+    "type": "text"
+  },
+  {
+    "id": 1303580,
+    "name": "FORMNAME",
+    "type": "text"
+  },
+  {
+    "id": 1303630,
+    "name": "AGE",
+    "type": "textarea"
+  },
+  {
+    "id": 1303634,
+    "name": "REFERAL",
+    "type": "textarea"
+  },
+  {
+    "id": 1303636,
+    "name": "REFERI",
+    "type": "textarea"
+  },
+  {
+    "id": 1303638,
+    "name": "CHECKBOX",
+    "type": "textarea"
+  },
+  {
+    "id": 1303672,
+    "name": "NAME",
+    "type": "textarea"
+  },
+  {
+    "id": 1303746,
+    "name": "PHONE_2",
+    "type": "textarea"
+  },
+  {
+    "id": 1303750,
+    "name": "RADIOIMAGE",
+    "type": "textarea"
+  },
+  {
+    "id": 1303872,
+    "name": "Дата выставления счета",
+    "type": "date"
+  },
+  {
+    "id": 1303884,
+    "name": "(Client Timezone Offset) Часовой пояс клиента в секундах",
+    "type": "numeric"
+  },
+  {
+    "id": 1303900,
+    "name": "(Client Timezone) Часовой пояс клиента",
+    "type": "text"
+  },
+  {
+    "id": 1303902,
+    "name": "Offer_ID",
+    "type": "text"
+  },
+  {
+    "id": 1304132,
+    "name": "(Country) Страна",
+    "type": "text"
+  },
+  {
+    "id": 1304134,
+    "name": "(Country code) Код страны",
+    "type": "text"
+  },
+  {
+    "id": 1304136,
+    "name": "(Country phone code) Телефонный код страны",
+    "type": "text"
+  },
+  {
+    "id": 1304138,
+    "name": "Zoom link",
+    "type": "text"
+  },
+  {
+    "id": 1304208,
+    "name": "(Promocode) Промокод",
+    "type": "text"
+  },
+  {
+    "id": 1304222,
+    "name": "(Datetime of 1st lesson) Дата и время 1-го урока",
+    "type": "date_time"
+  },
+  {
+    "id": 1304466,
+    "name": "Ad theme (Lead source)",
+    "type": "text"
+  },
+  {
+    "id": 1304544,
+    "name": "Is subscription payments",
+    "type": "checkbox"
+  },
+  {
+    "id": 1304546,
+    "name": "Subscription stop reason",
+    "type": "select"
+  },
+  {
+    "id": 1304736,
+    "name": "Feedback survey after course finished link with user parameters",
+    "type": "url"
+  },
+  {
+    "id": 1304768,
+    "name": "quiz_id",
+    "type": "text"
+  },
+  {
+    "id": 1304770,
+    "name": "client_ip",
+    "type": "text"
+  },
+  {
+    "id": 1304784,
+    "name": "city",
+    "type": "text"
+  },
+  {
+    "id": 1304798,
+    "name": "Course during TC",
+    "type": "text"
+  },
+  {
+    "id": 1304888,
+    "name": "fbp",
+    "type": "text"
+  },
+  {
+    "id": 1304890,
+    "name": "ga",
+    "type": "text"
+  },
+  {
+    "id": 1304892,
+    "name": "referer",
+    "type": "text"
+  },
+  {
+    "id": 1304916,
+    "name": "user-agent",
+    "type": "text"
+  },
+  {
+    "id": 1305038,
+    "name": "Subscription lesson increment",
+    "type": "numeric"
+  },
+  {
+    "id": 1305042,
+    "name": "Subscription payment amount",
+    "type": "numeric"
+  },
+  {
+    "id": 1305416,
+    "name": "gclid",
+    "type": "text"
+  },
+  {
+    "id": 1305500,
+    "name": "_ym_counter",
+    "type": "text"
+  },
+  {
+    "id": 1305502,
+    "name": "_ym_uid",
+    "type": "text"
+  },
+  {
+    "id": 1305534,
+    "name": "Graduation date",
+    "type": "date"
+  },
+  {
+    "id": 1305538,
+    "name": "Graduation time",
+    "type": "text"
+  },
+  {
+    "id": 1305598,
+    "name": "Repeated sales landing page",
+    "type": "url"
+  },
+  {
+    "id": 1305602,
+    "name": "(Tutor's name) Имя преподавателя",
+    "type": "text"
+  },
+  {
+    "id": 1305604,
+    "name": "(Tutor's Telegram link) ТГ преподавателя",
+    "type": "text"
+  },
+  {
+    "id": 1305608,
+    "name": "option1",
+    "type": "text"
+  },
+  {
+    "id": 1305610,
+    "name": "option2",
+    "type": "text"
+  },
+  {
+    "id": 1305636,
+    "name": "Name of the new course",
+    "type": "text"
+  },
+  {
+    "id": 1305686,
+    "name": "Group Type (Тип группы)",
+    "type": "select"
+  },
+  {
+    "id": 1305704,
+    "name": "[Teens] Parent's name",
+    "type": "text"
+  },
+  {
+    "id": 1305706,
+    "name": "[Teens] Parent's phone",
+    "type": "text"
+  },
+  {
+    "id": 1305708,
+    "name": "[Teens] Child's lead id",
+    "type": "text"
+  },
+  {
+    "id": 1305738,
+    "name": "Parent's name",
+    "type": "text"
+  },
+  {
+    "id": 1305760,
+    "name": "Feedback survey after course finished link with user parameters",
+    "type": "url"
+  },
+  {
+    "id": 1305824,
+    "name": "Init TC Datetime",
+    "type": "date_time"
+  },
+  {
+    "id": 1305826,
+    "name": "Init TC datetime recorded",
+    "type": "checkbox"
+  },
+  {
+    "id": 1306108,
+    "name": "NPS_Passed",
+    "type": "checkbox"
+  },
+  {
+    "id": 1306112,
+    "name": "СКОЛЬКО_ВРЕМЕНИ_РЕБЁНОК_ПРОВОДИТ_С_ГАДЖЕТАМИ_В_ДЕНЬ",
+    "type": "textarea"
+  },
+  {
+    "id": 1306114,
+    "name": "КАКОЙ_ХАРАКТЕР_У_ВАШЕГО_РЕБЁНКА",
+    "type": "textarea"
+  },
+  {
+    "id": 1306116,
+    "name": "ЧТО_ДЛЯ_ВАС_ВАЖНО_НА_УРОКЕ_ВЫБЕРИТЕ_3_НАИБОЛЕЕ_ВАЖНЫХ_ВАРИАНТА",
+    "type": "textarea"
+  },
+  {
+    "id": 1306118,
+    "name": "КАК_ВЫ_ОЦЕНИВАЕТЕ_МОТИВАЦИЮ_РЕБЁНКА_УЧИТЬСЯ",
+    "type": "textarea"
+  },
+  {
+    "id": 1306252,
+    "name": "progress_report_link",
+    "type": "url"
+  },
+  {
+    "id": 1306254,
+    "name": "Profiling message sent",
+    "type": "date"
+  },
+  {
+    "id": 1306276,
+    "name": "Freeze start (date)",
+    "type": "date"
+  },
+  {
+    "id": 1306278,
+    "name": "Freeze out (date)",
+    "type": "date"
+  },
+  {
+    "id": 1306289,
+    "name": "Booking_Reason_of_Reject",
+    "type": "text"
+  },
+  {
+    "id": 1306291,
+    "name": "кол-во сообщений",
+    "type": "numeric"
+  },
+  {
+    "id": 1306293,
+    "name": "кол-во писем",
+    "type": "numeric"
+  },
+  {
+    "id": 1306295,
+    "name": "кол-во звонков",
+    "type": "numeric"
+  },
+  {
+    "id": 1306297,
+    "name": "кол-во примечаний",
+    "type": "numeric"
+  },
+  {
+    "id": 1306299,
+    "name": "кол-во смс",
+    "type": "numeric"
+  },
+  {
+    "id": 1306301,
+    "name": "дата касания",
+    "type": "date_time"
+  },
+  {
+    "id": 1306320,
+    "name": "Module end",
+    "type": "date_time"
+  },
+  {
+    "id": 1306438,
+    "name": "(Monthly period) Период для пополнения",
+    "type": "numeric"
+  },
+  {
+    "id": 1306628,
+    "name": "Feedback survey Date/Time",
+    "type": "date_time"
+  },
+  {
+    "id": 1306654,
+    "name": "Zoom link for TC",
+    "type": "url"
+  },
+  {
+    "id": 1306752,
+    "name": "checklist_tf",
+    "type": "checkbox"
+  },
+  {
+    "id": 1306754,
+    "name": "Zoom date/time start",
+    "type": "date_time"
+  },
+  {
+    "id": 1306756,
+    "name": "The reason for the pause in learning",
+    "type": "text"
+  },
+  {
+    "id": 1306810,
+    "name": "metrika_conversion",
+    "type": "textarea"
+  },
+  {
+    "id": 1306812,
+    "name": "Feedback L2A link",
+    "type": "url"
+  },
+  {
+    "id": 1306816,
+    "name": "Feedback L2A status",
+    "type": "text"
+  },
+  {
+    "id": 1306818,
+    "name": "Booking_Reason_of_Reject_list",
+    "type": "select"
+  },
+  {
+    "id": 1306820,
+    "name": "Feedback L2A valid",
+    "type": "checkbox"
+  },
+  {
+    "id": 1306822,
+    "name": "Profiling flag",
+    "type": "checkbox"
+  },
+  {
+    "id": 1306828,
+    "name": "Datetime of 1st lesson flag",
+    "type": "checkbox"
+  },
+  {
+    "id": 1306836,
+    "name": "Next installment payment",
+    "type": "date_time"
+  },
+  {
+    "id": 1306858,
+    "name": "2m_beforegrad",
+    "type": "checkbox"
+  },
+  {
+    "id": 1306860,
+    "name": "7d_beforegrad",
+    "type": "checkbox"
+  },
+  {
+    "id": 1306920,
+    "name": "POSITION_NAME",
+    "type": "text"
+  },
+  {
+    "id": 1306934,
+    "name": "Non-valid reason",
+    "type": "text"
+  },
+  {
+    "id": 1306936,
+    "name": "TRAINING START DATE",
+    "type": "date"
+  },
+  {
+    "id": 1306938,
+    "name": "Team Leader Name",
+    "type": "select"
+  },
+  {
+    "id": 1306944,
+    "name": "Source (For Supply)",
+    "type": "text"
+  },
+  {
+    "id": 1306948,
+    "name": "Recruiter name",
+    "type": "select"
+  },
+  {
+    "id": 1306950,
+    "name": "Trainer name",
+    "type": "select"
+  },
+  {
+    "id": 1306976,
+    "name": "Offer (TC/Free Course)",
+    "type": "text"
+  },
+  {
+    "id": 1306994,
+    "name": "Onboarding group",
+    "type": "text"
+  },
+  {
+    "id": 1306996,
+    "name": "Churn reason",
+    "type": "text"
+  },
+  {
+    "id": 1307006,
+    "name": "Adaptation Start Date",
+    "type": "date"
+  },
+  {
+    "id": 1307010,
+    "name": "Upsale",
+    "type": "checkbox"
+  },
+  {
+    "id": 1307016,
+    "name": "Math",
+    "type": "text"
+  },
+  {
+    "id": 1307022,
+    "name": "Final Exam 2nd Attempt Date",
+    "type": "date_time"
+  },
+  {
+    "id": 1307024,
+    "name": "Recruiter Interview Date",
+    "type": "date_time"
+  },
+  {
+    "id": 1307026,
+    "name": "Pre-Interview Date",
+    "type": "date_time"
+  },
+  {
+    "id": 1307028,
+    "name": "Final Exam Date",
+    "type": "date_time"
+  },
+  {
+    "id": 1307032,
+    "name": "Reason of non-attendance",
+    "type": "select"
+  },
+  {
+    "id": 1307036,
+    "name": "Insallment payment link",
+    "type": "text"
+  },
+  {
+    "id": 1307038,
+    "name": "Next installment payment (auto)",
+    "type": "date_time"
+  },
+  {
+    "id": 1307040,
+    "name": "Payment type",
+    "type": "text"
+  },
+  {
+    "id": 1307042,
+    "name": "Payments in subscription",
+    "type": "text"
+  },
+  {
+    "id": 1307044,
+    "name": "TCM ID in QS",
+    "type": "text"
+  },
+  {
+    "id": 1307076,
+    "name": "UTM_REGION",
+    "type": "textarea"
+  }
+]

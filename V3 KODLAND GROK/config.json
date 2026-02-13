@@ -1,0 +1,15 @@
+{
+  "amocrm": {
+    "base_url": "https://kodland.amocrm.ru",
+    "account_id": "21075490",
+    "auth": {
+      "login": "a.ivanova@kodland.team",
+      "password": "omQ5rwA|HWMs",
+      "session_timeout": 1800
+    }
+  },
+  "settings": {
+    "auto_refresh_interval": 30000,
+    "default_theme": "dark"
+  }
+}

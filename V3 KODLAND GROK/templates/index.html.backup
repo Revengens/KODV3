@@ -1,0 +1,1971 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AmoCRM Tasks Monitor</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>ðŸ“‹</text></svg>">
+    <style>
+        :root {
+            /* Ð¡Ð²ÐµÑ‚Ð»Ð°Ñ Ñ‚ÐµÐ¼Ð° Ð¿Ð¾ ÑƒÐ¼Ð¾Ð»Ñ‡Ð°Ð½Ð¸ÑŽ */
+            --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --container-bg: rgba(255, 255, 255, 0.95);
+            --sidebar-bg: rgba(248, 249, 250, 0.9);
+            --text-primary: #1a1a1a;
+            --text-secondary: #666666;
+            --text-muted: #999999;
+            --border-color: rgba(224, 224, 224, 0.5);
+            --accent-color: #667eea;
+            --success-color: #10b981;
+            --danger-color: #ef4444;
+            --shadow-main: 0 20px 60px rgba(0,0,0,0.15);
+            --shadow-hover: 0 25px 70px rgba(0,0,0,0.25);
+            --blur-effect: blur(12px);
+            --table-hover: rgba(102, 126, 234, 0.08);
+        }
+
+        [data-theme="dark"] {
+            --bg-gradient: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            --container-bg: rgba(22, 33, 62, 0.95);
+            --sidebar-bg: rgba(30, 42, 68, 0.9);
+            --text-primary: #e0e7ff;
+            --text-secondary: #a0a8cd;
+            --text-muted: #7177a0;
+            --border-color: rgba(80, 100, 150, 0.3);
+            --accent-color: #8b9eff;
+            --success-color: #34d399;
+            --danger-color: #f87171;
+            --shadow-main: 0 20px 60px rgba(0,0,0,0.5);
+            --shadow-hover: 0 25px 80px rgba(0,0,0,0.6);
+            --blur-effect: blur(12px);
+            --table-hover: rgba(139, 158, 255, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Inter', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            padding: 20px;
+            color: var(--text-primary);
+            transition: background 0.4s ease, color 0.4s ease;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: var(--container-bg);
+            border-radius: 24px;
+            box-shadow: var(--shadow-main);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: calc(100vh - 40px);
+            backdrop-filter: var(--blur-effect);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s ease;
+        }
+
+        .header {
+            background: rgba(102, 126, 234, 0.95);
+            backdrop-filter: var(--blur-effect);
+            color: white;
+            padding: 25px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: background 0.4s ease;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 11px 22px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            backdrop-filter: var(--blur-effect);
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--accent-color);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-success {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #059669;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: rgba(239, 68, 68, 0.9);
+            color: white;
+            padding: 6px 12px;
+            font-size: 12px;
+            border-radius: 8px;
+        }
+
+        .btn-danger:hover {
+            background: var(--danger-color);
+            transform: translateY(-1px);
+        }
+
+        #themeToggle {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 11px 18px;
+        }
+
+        #themeToggle:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        [data-theme="dark"] .btn-primary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            box-shadow: 0 4px 15px rgba(139, 158, 255, 0.3);
+        }
+
+        [data-theme="dark"] #themeToggle {
+            background: rgba(139, 158, 255, 0.2);
+            border-color: rgba(139, 158, 255, 0.2);
+        }
+
+        .main-content {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .sidebar {
+            width: 340px;
+            background: var(--sidebar-bg);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            backdrop-filter: var(--blur-effect);
+            transition: background 0.4s ease;
+        }
+
+        .add-employee-section {
+            padding: 24px;
+            background: var(--container-bg);
+            border-bottom: 1px solid var(--border-color);
+            transition: background 0.4s ease;
+        }
+
+        .add-employee-section h3 {
+            margin-bottom: 16px;
+            color: var(--text-primary);
+            font-size: 17px;
+            font-weight: 600;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 14px;
+            background: var(--container-bg);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .input-group .btn {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .expired-badge {
+            background: var(--danger-color);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+        
+        /* ÐÐ½Ð¸Ð¼Ð°Ñ†Ð¸Ñ Ð¾Ð±Ð½Ð¾Ð²Ð»ÐµÐ½Ð¸Ñ ÑÑ‡Ñ‘Ñ‚Ñ‡Ð¸ÐºÐ° */
+        .task-badge {
+            transition: transform 0.2s ease;
+        }
+        
+        /* ÐŸÐ»Ð°Ð²Ð½Ð¾Ðµ Ð¾Ð±Ð½Ð¾Ð²Ð»ÐµÐ½Ð¸Ðµ Ñ‚Ð°Ð±Ð»Ð¸Ñ†Ñ‹ */
+        .tasks-table-wrapper {
+            transition: opacity 0.2s ease;
+        }
+        
+        .tasks-table-wrapper.updating {
+            opacity: 0.6;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15);
+        }
+
+        [data-theme="dark"] .input-group input {
+            background: rgba(30, 42, 68, 0.5);
+            color: var(--text-primary);
+        }
+
+        .employees-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 12px;
+        }
+
+        .employee-card {
+            background: var(--container-bg);
+            padding: 18px;
+            margin-bottom: 12px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            border: 1px solid var(--border-color);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease-out forwards;
+            transition: background 0.4s ease, border 0.4s ease;
+        }
+
+        .employee-card:hover {
+            transform: translateY(-8px) translateX(4px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--accent-color);
+        }
+
+        .employee-card.active {
+            border-color: var(--accent-color);
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.12) 0%, rgba(118, 75, 162, 0.12) 100%);
+            box-shadow: 0 0 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .employee-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .employee-id {
+            font-weight: 700;
+            color: var(--text-primary);
+            font-size: 16px;
+        }
+
+        .task-badge {
+            background: var(--accent-color);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .employee-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .content-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background: var(--container-bg);
+            transition: background 0.4s ease;
+        }
+
+        .content-header {
+            padding: 24px 35px;
+            background: var(--container-bg);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.4s ease;
+        }
+
+        .content-header h2 {
+            color: var(--text-primary);
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .auto-update-status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .pulse {
+            width: 10px;
+            height: 10px;
+            background: var(--success-color);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        @keyframes fadeInUp {
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+
+        .tasks-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px 35px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 120px 20px;
+            color: var(--text-muted);
+            transition: color 0.4s ease;
+        }
+
+        .empty-state svg {
+            width: 100px;
+            height: 100px;
+            margin-bottom: 24px;
+            opacity: 0.4;
+        }
+
+        .empty-state h3 {
+            font-size: 20px;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .empty-state p {
+            font-size: 14px;
+        }
+
+        .tasks-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--container-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-main);
+            transition: background 0.4s ease;
+        }
+
+        .tasks-table thead {
+            background: linear-gradient(135deg, var(--accent-color) 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .tasks-table th {
+            padding: 18px 16px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .tasks-table td {
+            padding: 18px 16px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 14.5px;
+            color: var(--text-primary);
+            transition: color 0.4s ease;
+        }
+
+        .tasks-table tbody tr {
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(10px);
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .tasks-table tbody tr:hover {
+            background: var(--table-hover);
+        }
+
+        .status-expired {
+            color: var(--danger-color);
+            font-weight: 700;
+        }
+
+        .status-active {
+            color: var(--success-color);
+            font-weight: 700;
+        }
+
+        .task-link {
+            color: #a5b4fc;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .task-link:hover {
+            color: #c7d2fe;
+            text-decoration: underline;
+        }
+        
+        /* Ð¡Ð²ÐµÑ‚Ð»Ð°Ñ Ñ‚ÐµÐ¼Ð° â€” Ñ‡ÑƒÑ‚ÑŒ Ñ‚ÐµÐ¼Ð½ÐµÐµ Ñ†Ð²ÐµÑ‚ */
+        [data-theme="light"] .task-link {
+            color: #6366f1;
+        }
+        
+        [data-theme="light"] .task-link:hover {
+            color: #4f46e5;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-muted);
+            transition: color 0.4s ease;
+        }
+
+        .spinner {
+            border: 4px solid rgba(102, 126, 234, 0.1);
+            border-top: 4px solid var(--accent-color);
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 24px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .error-message {
+            background: rgba(254, 238, 238, 0.8);
+            color: var(--danger-color);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            border-left: 4px solid var(--danger-color);
+            transition: all 0.4s ease;
+            text-align: center;
+        }
+
+        [data-theme="dark"] .error-message {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger-color);
+            border-left-color: var(--danger-color);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(120, 120, 140, 0.4);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(120, 120, 140, 0.7);
+        }
+
+        [data-theme="dark"] ::-webkit-scrollbar-thumb {
+            background: rgba(139, 158, 255, 0.4);
+        }
+		/* 1. Ð§Ñ‘Ñ‚ÐºÐ¾Ðµ "ÐŸÑ€Ð¾ÑÑ€Ð¾Ñ‡ÐµÐ½Ð°" â€” Ð±ÐµÐ· Ñ€Ð°Ð·Ð¼Ñ‹Ñ‚Ð¸Ñ */
+		.status-expired {
+			color: #ff4444 !important;
+			font-weight: 700 !important;
+			animation: none !important;
+		}
+
+		/* 2. Ð£ÐºÐ¾Ñ€Ð°Ñ‡Ð¸Ð²Ð°ÐµÐ¼ ÑÑ‚Ð¾Ð»Ð±ÐµÑ† "Ð—Ð°Ð´Ð°Ñ‡Ð°" */
+		.tasks-table th:nth-child(3),
+		.tasks-table td:nth-child(3) {
+			max-width: 280px;
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+
+		/* 3. ÐšÐ¾Ð½Ñ‚ÑƒÑ€ Ñ‚Ð°Ð±Ð»Ð¸Ñ†Ñ‹ Ñ Ð¿Ñ€Ð°Ð²Ð¸Ð»ÑŒÐ½Ñ‹Ð¼Ð¸ ÑÐºÑ€ÑƒÐ³Ð»Ñ‘Ð½Ð½Ñ‹Ð¼Ð¸ ÑƒÐ³Ð»Ð°Ð¼Ð¸ */
+		.table-container {
+			border-radius: 16px;
+			overflow: hidden;
+			border: 1.5px solid rgba(102, 126, 234, 0.3);
+			box-shadow: var(--shadow-main);
+			transition: opacity 0.2s ease;
+		}
+		
+		.table-container.updating {
+			opacity: 0.5;
+		}
+		
+		.tasks-table {
+			border: none;
+			border-radius: 0;
+			box-shadow: none;
+		}
+		
+		.tasks-table th,
+		.tasks-table td {
+			border-right: 1px solid rgba(102, 126, 234, 0.1);
+		}
+		.tasks-table th:last-child,
+		.tasks-table td:last-child { border-right: none; }
+		.tasks-table tbody tr:last-child td { border-bottom: none; }
+		
+		/* ÐÐ½Ð¸Ð¼Ð°Ñ†Ð¸Ð¸ Ð´Ð»Ñ diff-Ð¾Ð±Ð½Ð¾Ð²Ð»ÐµÐ½Ð¸Ñ */
+		.task-row-enter {
+			animation: slideInLeft 0.3s ease forwards;
+			background: rgba(16, 185, 129, 0.15) !important;
+		}
+		
+		.task-row-exit {
+			animation: slideOutRight 0.3s ease forwards;
+			background: rgba(239, 68, 68, 0.15) !important;
+		}
+		
+		.task-row-update {
+			animation: highlightUpdate 0.5s ease;
+		}
+		
+		@keyframes slideInLeft {
+			from { opacity: 0; transform: translateX(-20px); }
+			to { opacity: 1; transform: translateX(0); }
+		}
+		
+		@keyframes slideOutRight {
+			from { opacity: 1; transform: translateX(0); }
+			to { opacity: 0; transform: translateX(20px); }
+		}
+		
+		@keyframes highlightUpdate {
+			0%, 100% { background: transparent; }
+			50% { background: rgba(102, 126, 234, 0.2); }
+		}
+		
+		/* ÐšÐ½Ð¾Ð¿ÐºÐ° Ð¸ÑÑ‚Ð¾Ñ€Ð¸Ð¸ */
+		.history-section {
+			padding: 16px;
+			border-top: 1px solid var(--border-color);
+			margin-top: auto;
+		}
+		
+		.btn-history {
+			width: 100%;
+			padding: 12px;
+			background: linear-gradient(135deg, rgba(102, 126, 234, 0.15), rgba(118, 75, 162, 0.15));
+			border: 1px solid var(--border-color);
+			border-radius: 12px;
+			color: var(--text-primary);
+			font-size: 14px;
+			font-weight: 500;
+			cursor: pointer;
+			transition: all 0.3s ease;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			gap: 8px;
+		}
+		
+		.btn-history:hover {
+			background: linear-gradient(135deg, rgba(102, 126, 234, 0.25), rgba(118, 75, 162, 0.25));
+			transform: translateY(-2px);
+		}
+		
+		.history-badge {
+			background: var(--accent-color);
+			color: white;
+			padding: 2px 8px;
+			border-radius: 10px;
+			font-size: 12px;
+			font-weight: 600;
+		}
+		
+		/* ÐœÐ¾Ð´Ð°Ð»ÐºÐ° Ð¸ÑÑ‚Ð¾Ñ€Ð¸Ð¸ */
+		.modal-overlay {
+			position: fixed;
+			top: 0;
+			left: 0;
+			right: 0;
+			bottom: 0;
+			background: rgba(0, 0, 0, 0.6);
+			backdrop-filter: blur(4px);
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			z-index: 1000;
+			opacity: 0;
+			visibility: hidden;
+			transition: all 0.3s ease;
+		}
+		
+		.modal-overlay.active {
+			opacity: 1;
+			visibility: visible;
+		}
+		
+		.modal-content {
+			background: var(--container-bg);
+			border-radius: 20px;
+			width: 90%;
+			max-width: 800px;
+			max-height: 80vh;
+			display: flex;
+			flex-direction: column;
+			box-shadow: var(--shadow-hover);
+			transform: scale(0.9) translateY(20px);
+			transition: transform 0.3s ease;
+		}
+		
+		.modal-overlay.active .modal-content {
+			transform: scale(1) translateY(0);
+		}
+		
+		.modal-header {
+			padding: 20px 24px;
+			border-bottom: 1px solid var(--border-color);
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+		}
+		
+		.modal-header h3 {
+			font-size: 20px;
+			color: var(--text-primary);
+		}
+		
+		.modal-close {
+			width: 36px;
+			height: 36px;
+			border: none;
+			background: var(--sidebar-bg);
+			border-radius: 10px;
+			font-size: 20px;
+			cursor: pointer;
+			color: var(--text-secondary);
+			transition: all 0.2s ease;
+		}
+		
+		.modal-close:hover {
+			background: var(--danger-color);
+			color: white;
+		}
+		
+		.modal-body {
+			padding: 20px 24px;
+			overflow-y: auto;
+			flex: 1;
+		}
+		
+		.history-empty {
+			text-align: center;
+			padding: 40px;
+			color: var(--text-muted);
+		}
+		
+		.history-list {
+			display: flex;
+			flex-direction: column;
+			gap: 12px;
+		}
+		
+		.history-item {
+			padding: 14px 16px;
+			background: var(--sidebar-bg);
+			border-radius: 12px;
+			border-left: 4px solid var(--accent-color);
+			transition: all 0.2s ease;
+		}
+		
+		.history-item:hover {
+			transform: translateX(4px);
+			background: var(--table-hover);
+		}
+		
+		.history-item-header {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			margin-bottom: 6px;
+		}
+		
+		.history-item-time {
+			font-size: 12px;
+			color: var(--text-muted);
+		}
+		
+		.history-item-task {
+			font-size: 14px;
+			font-weight: 500;
+			color: var(--text-primary);
+		}
+		
+		.history-item-lead {
+			font-size: 13px;
+			color: var(--text-secondary);
+			margin-top: 4px;
+		}
+		
+		.history-item-lead a {
+			color: var(--accent-color);
+			text-decoration: none;
+		}
+		
+		.history-item-lead a:hover {
+			text-decoration: underline;
+		}
+		
+		.history-item-task-date {
+			font-size: 12px;
+			color: var(--text-muted);
+			margin-top: 6px;
+			padding-top: 6px;
+			border-top: 1px dashed var(--border-color);
+		}
+		
+		/* Ð“Ð»Ð°Ð²Ð½Ñ‹Ð¹ ÑŽÐ·ÐµÑ€ */
+		.employee-card.main-user {
+			border: 2px solid var(--accent-color);
+			background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+		}
+		
+		.employee-card.main-user .employee-id {
+			color: var(--accent-color);
+		}
+		
+		.modal-footer {
+			padding: 16px 24px;
+			border-top: 1px solid var(--border-color);
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+		}
+		
+		.history-stats {
+			font-size: 13px;
+			color: var(--text-muted);
+		}
+		
+		.btn-clear-history {
+			padding: 8px 16px;
+			background: transparent;
+			border: 1px solid var(--danger-color);
+			color: var(--danger-color);
+			border-radius: 8px;
+			font-size: 13px;
+			cursor: pointer;
+			transition: all 0.2s ease;
+		}
+		
+		.btn-clear-history:hover {
+			background: var(--danger-color);
+			color: white;
+		}
+		/* ÐœÐ¾Ð´Ð°Ð»ÑŒÐ½Ð¾Ðµ Ð¾ÐºÐ½Ð¾ ÐºÐ°Ñ€Ñ‚Ð¾Ñ‡ÐºÐ¸ */
+		.lead-modal-overlay {
+			position: fixed;
+			top: 0;
+			left: 0;
+			right: 0;
+			bottom: 0;
+			background: rgba(0, 0, 0, 0.8);
+			display: none;
+			align-items: center;
+			justify-content: center;
+			z-index: 2000;
+		}
+
+		.lead-modal-overlay.active {
+			display: flex;
+		}
+
+		.lead-modal-content {
+			width: 95%;
+			max-width: 950px;
+			height: 90vh;
+			background: var(--container-bg);
+			border-radius: 20px;
+			overflow: hidden;
+			box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5);
+		}
+
+		.lead-modal-content iframe {
+			width: 100%;
+			height: 100%;
+			border: none;
+		}
+
+		/* ÐšÐ»Ð¸ÐºÐ°Ð±ÐµÐ»ÑŒÐ½Ð°Ñ ÑÑ‚Ñ€Ð¾ÐºÐ° */
+		.tasks-table tbody tr {
+			cursor: pointer;
+		}		
+		
+		
+    
+        /* Кастомные чекбоксы */
+        .task-checkbox, thead input[type="checkbox"] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--border-color);
+            border-radius: 4px;
+            background: var(--input-bg);
+            cursor: pointer;
+            position: relative;
+            transition: all 0.2s ease;
+        }
+        
+        .task-checkbox:hover, thead input[type="checkbox"]:hover {
+            border-color: var(--accent-color);
+        }
+        
+        .task-checkbox:checked, thead input[type="checkbox"]:checked {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+        
+        .task-checkbox:checked::after, thead input[type="checkbox"]:checked::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        /* Панель действий */
+        .actions-panel {
+            opacity: 0.6;
+            transition: opacity 0.2s ease;
+        }
+        
+        .actions-panel.has-selection {
+            opacity: 1;
+        }
+        
+        .actions-panel button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+        
+        /* Кнопки СМ1 */
+        .btn-sm1:hover {
+            border-color: var(--accent-color) !important;
+            background: var(--hover-bg) !important;
+        }
+        
+        .btn-sm1.active {
+            border-color: var(--accent-color) !important;
+            background: rgba(74, 144, 226, 0.1) !important;
+        }
+
+    </style>
+</head>
+<body data-theme="dark">
+    <div class="container">
+        <div class="header">
+            <h1>ðŸ“‹ AmoCRM Tasks Monitor</h1>
+            <div class="header-buttons">
+                <button class="btn btn-primary" onclick="refreshAll()">
+                    ðŸ”„ ÐžÐ±Ð½Ð¾Ð²Ð¸Ñ‚ÑŒ Ð²ÑÑ‘
+                </button>
+                <button class="btn" id="themeToggle" onclick="toggleTheme()">â˜€ï¸ Ð¡Ð²ÐµÑ‚Ð»Ð°Ñ Ñ‚ÐµÐ¼Ð°</button>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="sidebar">
+                <div class="add-employee-section">
+                    <h3>Ð”Ð¾Ð±Ð°Ð²Ð¸Ñ‚ÑŒ ÑÐ¾Ñ‚Ñ€ÑƒÐ´Ð½Ð¸ÐºÐ°</h3>
+                    <div class="input-group">
+                        <input type="text" id="employeeId" placeholder="ID ÑÐ¾Ñ‚Ñ€ÑƒÐ´Ð½Ð¸ÐºÐ°" onkeypress="if(event.key==='Enter') document.getElementById('employeeName').focus()">
+                        <input type="text" id="employeeName" placeholder="Ð˜Ð¼Ñ (Ð½ÐµÐ¾Ð±ÑÐ·Ð°Ñ‚ÐµÐ»ÑŒÐ½Ð¾)" onkeypress="if(event.key==='Enter') addEmployee()">
+                        <button class="btn btn-success" onclick="addEmployee()">+ Ð”Ð¾Ð±Ð°Ð²Ð¸Ñ‚ÑŒ</button>
+                    </div>
+                </div>
+
+                <div class="employees-list" id="employeesList">
+                    <div class="loading">
+                        <div class="spinner"></div>
+                        Ð—Ð°Ð³Ñ€ÑƒÐ·ÐºÐ° ÑÐ¾Ñ‚Ñ€ÑƒÐ´Ð½Ð¸ÐºÐ¾Ð²...
+                    </div>
+                </div>
+                
+                <div class="sm1-section" style="margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border-color);">
+                    <div class="sm1-label" style="font-size: 11px; color: var(--text-muted); margin-bottom: 8px; text-transform: uppercase;">Общие задачи</div>
+                    <button class="btn-sm1" onclick="selectSM1('sm1')" style="width: 100%; padding: 10px; margin-bottom: 6px; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-color); cursor: pointer; text-align: left;">
+                        📋 СМ1
+                    </button>
+                    <button class="btn-sm1" onclick="selectSM1('sm1_rewrite')" style="width: 100%; padding: 10px; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-color); cursor: pointer; text-align: left;">
+                        🔄 СМ1 Перезапись
+                    </button>
+                </div>
+                
+                <div class="history-section">
+                    <button class="btn-history" onclick="openHistory()">
+                        ðŸ“œ Ð˜ÑÑ‚Ð¾Ñ€Ð¸Ñ Ð·Ð°Ð´Ð°Ñ‡
+                        <span class="history-badge" id="historyBadge" style="display: none;">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="content-area">
+                <div class="content-header">
+                    <h2 id="contentTitle">Ð’Ñ‹Ð±ÐµÑ€Ð¸Ñ‚Ðµ ÑÐ¾Ñ‚Ñ€ÑƒÐ´Ð½Ð¸ÐºÐ°</h2>
+                    <div class="auto-update-status">
+                        <div class="pulse"></div>
+                        ÐÐ²Ñ‚Ð¾-Ð¾Ð±Ð½Ð¾Ð²Ð»ÐµÐ½Ð¸Ðµ: ÐºÐ°Ð¶Ð´Ñ‹Ðµ 30 ÑÐµÐº
+                    </div>
+                </div>
+
+                <div class="tasks-container" id="tasksContainer">
+                    <div class="empty-state">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                        </svg>
+                        <h3>Ð’Ñ‹Ð±ÐµÑ€Ð¸Ñ‚Ðµ ÑÐ¾Ñ‚Ñ€ÑƒÐ´Ð½Ð¸ÐºÐ° Ð¸Ð· ÑÐ¿Ð¸ÑÐºÐ° ÑÐ»ÐµÐ²Ð°</h3>
+                        <p>Ð§Ñ‚Ð¾Ð±Ñ‹ ÑƒÐ²Ð¸Ð´ÐµÑ‚ÑŒ Ð·Ð°Ð´Ð°Ñ‡Ð¸, Ð´Ð¾Ð±Ð°Ð²ÑŒÑ‚Ðµ ÑÐ¾Ñ‚Ñ€ÑƒÐ´Ð½Ð¸ÐºÐ° Ð¿Ð¾ ID</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // === ÐšÐžÐÐ¡Ð¢ÐÐÐ¢Ð« ===
+        const MY_USER_ID = '12263821'; // ID Ð°Ð²Ñ‚Ð¾Ñ€Ð¸Ð·Ð¾Ð²Ð°Ð½Ð½Ð¾Ð³Ð¾ Ð¿Ð¾Ð»ÑŒÐ·Ð¾Ð²Ð°Ñ‚ÐµÐ»Ñ (Ð³Ð»Ð°Ð²Ð½Ñ‹Ð¹ ÑŽÐ·ÐµÑ€)
+        const MY_USER_NAME = 'Алина Иванова';
+        const SM1_USER_ID = '6037972';
+        const SM1_REWRITE_USER_ID = '7233486'; // Ð˜Ð¼Ñ Ð³Ð»Ð°Ð²Ð½Ð¾Ð³Ð¾ ÑŽÐ·ÐµÑ€Ð°
+        const MAX_HISTORY_ITEMS = 200;
+        const HISTORY_STORAGE_KEY = 'amocrm_task_history';
+        const AUTO_UPDATE_INTERVAL = 30000; // 30 ÑÐµÐºÑƒÐ½Ð´
+        
+        // === ÐŸÐ•Ð Ð•ÐœÐ•ÐÐÐ«Ð• ===
+        let employees = [];
+        let selectedUserId = null;
+        let selectedTasks = new Set();
+        let autoUpdateInterval = null;
+        let tasksCache = {}; // ÐšÐµÑˆ Ð·Ð°Ð´Ð°Ñ‡: { "userId": { tasks: [...], expired_count: 0, loadedAt: timestamp } }
+        let taskHistory = []; // Ð˜ÑÑ‚Ð¾Ñ€Ð¸Ñ: [{ task: {...}, time: timestamp }]
+
+		// ÐžÑ‚ÐºÑ€Ñ‹Ñ‚ÑŒ ÐºÐ°Ñ€Ñ‚Ð¾Ñ‡ÐºÑƒ ÑÐ´ÐµÐ»ÐºÐ¸
+		function openLeadCard(leadId) {
+			const modal = document.getElementById('leadModal');
+			const iframe = document.getElementById('leadCardFrame');
+			iframe.src = `/card?lead_id=${leadId}`;
+			modal.classList.add('active');
+		}
+
+		// Ð—Ð°ÐºÑ€Ñ‹Ñ‚ÑŒ ÐºÐ°Ñ€Ñ‚Ð¾Ñ‡ÐºÑƒ (Ð²Ñ‹Ð·Ñ‹Ð²Ð°ÐµÑ‚ÑÑ Ð¸Ð· iframe)
+		function closeLeadCard() {
+			const modal = document.getElementById('leadModal');
+			const iframe = document.getElementById('leadCardFrame');
+			modal.classList.remove('active');
+			iframe.src = '';
+			
+			// ÐžÐ±Ð½Ð¾Ð²Ð»ÑÐµÐ¼ Ð·Ð°Ð´Ð°Ñ‡Ð¸ Ñ‚ÐµÐºÑƒÑ‰ÐµÐ³Ð¾ Ð¿Ð¾Ð»ÑŒÐ·Ð¾Ð²Ð°Ñ‚ÐµÐ»Ñ
+			if (selectedUserId === MY_USER_ID) {
+				loadTasks(MY_USER_ID, false);
+			}
+		}
+
+		// Ð¡Ð»ÑƒÑˆÐ°ÐµÐ¼ ÑÐ¾Ð¾Ð±Ñ‰ÐµÐ½Ð¸Ñ Ð¾Ñ‚ iframe
+		window.addEventListener('message', (event) => {
+			if (event.data === 'closeLeadCard') {
+				closeLeadCard();
+			}
+		});        
+		
+		
+		
+		
+		
+		
+		
+		
+        // === Ð—ÐÐ“ÐžÐ›ÐžÐ’ÐžÐš Ð’ÐšÐ›ÐÐ”ÐšÐ˜ ===
+        function updatePageTitle() {
+            const myTasks = tasksCache[MY_USER_ID];
+            if (myTasks && myTasks.tasks.length > 0) {
+                const expired = myTasks.expired_count || 0;
+                if (expired > 0) {
+                    document.title = `(ðŸ”´${expired}) AmoCRM Tasks`;
+                } else {
+                    document.title = `(${myTasks.tasks.length}) AmoCRM Tasks`;
+                }
+            } else {
+                document.title = 'AmoCRM Tasks Monitor';
+            }
+        }
+        
+        // === Ð˜ÐÐ˜Ð¦Ð˜ÐÐ›Ð˜Ð—ÐÐ¦Ð˜Ð¯ Ð˜Ð¡Ð¢ÐžÐ Ð˜Ð˜ ===
+        function loadHistory() {
+            try {
+                const saved = localStorage.getItem(HISTORY_STORAGE_KEY);
+                taskHistory = saved ? JSON.parse(saved) : [];
+                updateHistoryBadge();
+            } catch (e) {
+                console.error('ÐžÑˆÐ¸Ð±ÐºÐ° Ð·Ð°Ð³Ñ€ÑƒÐ·ÐºÐ¸ Ð¸ÑÑ‚Ð¾Ñ€Ð¸Ð¸:', e);
+                taskHistory = [];
+            }
+        }
+        
+        function saveHistory() {
+            try {
+                // ÐžÐ³Ñ€Ð°Ð½Ð¸Ñ‡Ð¸Ð²Ð°ÐµÐ¼ Ñ€Ð°Ð·Ð¼ÐµÑ€
+                if (taskHistory.length > MAX_HISTORY_ITEMS) {
+                    taskHistory = taskHistory.slice(-MAX_HISTORY_ITEMS);
+                }
+                localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(taskHistory));
+                updateHistoryBadge();
+            } catch (e) {
+                console.error('ÐžÑˆÐ¸Ð±ÐºÐ° ÑÐ¾Ñ…Ñ€Ð°Ð½ÐµÐ½Ð¸Ñ Ð¸ÑÑ‚Ð¾Ñ€Ð¸Ð¸:', e);
+            }
+        }
+        
+        // Ð”Ð¾Ð±Ð°Ð²Ð¸Ñ‚ÑŒ Ð·Ð°Ð´Ð°Ñ‡Ñƒ Ð² Ð¸ÑÑ‚Ð¾Ñ€Ð¸ÑŽ (Ñ‚Ð¾Ð»ÑŒÐºÐ¾ ÐµÑÐ»Ð¸ ÐµÑ‘ Ñ‚Ð°Ð¼ ÐµÑ‰Ñ‘ Ð½ÐµÑ‚)
+        function addToHistory(task) {
+            // ÐŸÑ€Ð¾Ð²ÐµÑ€ÑÐµÐ¼, ÐµÑÑ‚ÑŒ Ð»Ð¸ ÑƒÐ¶Ðµ Ð·Ð°Ð´Ð°Ñ‡Ð° Ñ Ñ‚Ð°ÐºÐ¸Ð¼ ID
+            const exists = taskHistory.some(h => h.task.id === task.id);
+            if (exists) return; // Ð£Ð¶Ðµ ÐµÑÑ‚ÑŒ â€” Ð½Ðµ Ð´Ð¾Ð±Ð°Ð²Ð»ÑÐµÐ¼
+            
+            taskHistory.push({
+                task: { ...task },
+                time: Date.now()
+            });
+            saveHistory();
+        }
+        
+        function updateHistoryBadge() {
+            const badge = document.getElementById('historyBadge');
+            if (taskHistory.length > 0) {
+                badge.textContent = taskHistory.length;
+                badge.style.display = 'inline';
+            } else {
+                badge.style.display = 'none';
+            }
+        }
+        
+        // === DIFF ÐžÐ‘ÐÐžÐ’Ð›Ð•ÐÐ˜Ð• ===
+        function diffTasks(oldTasks, newTasks, userId) {
+            const oldMap = new Map(oldTasks.map(t => [t.id, t]));
+            const newMap = new Map(newTasks.map(t => [t.id, t]));
+            
+            const added = [];
+            const removed = [];
+            const changed = [];
+            
+            // ÐÐ°Ð¹Ñ‚Ð¸ ÑƒÐ´Ð°Ð»Ñ‘Ð½Ð½Ñ‹Ðµ (Ð±Ñ‹Ð»Ð¸, Ð½Ð¾ Ð½ÐµÑ‚)
+            for (const [id, task] of oldMap) {
+                if (!newMap.has(id)) {
+                    removed.push(task);
+                }
+            }
+            
+            // ÐÐ°Ð¹Ñ‚Ð¸ Ð´Ð¾Ð±Ð°Ð²Ð»ÐµÐ½Ð½Ñ‹Ðµ (Ð½Ðµ Ð±Ñ‹Ð»Ð¾, Ð½Ð¾ ÐµÑÑ‚ÑŒ)
+            for (const [id, task] of newMap) {
+                if (!oldMap.has(id)) {
+                    added.push(task);
+                    // Ð•ÑÐ»Ð¸ ÑÑ‚Ð¾ Ð¼Ð¾Ð¹ Ð¿Ð¾Ð»ÑŒÐ·Ð¾Ð²Ð°Ñ‚ÐµÐ»ÑŒ â€” Ð·Ð°Ð¿Ð¸ÑÑ‹Ð²Ð°ÐµÐ¼ Ð² Ð¸ÑÑ‚Ð¾Ñ€Ð¸ÑŽ
+                    if (userId === MY_USER_ID) {
+                        addToHistory(task);
+                    }
+                } else {
+                    // ÐŸÑ€Ð¾Ð²ÐµÑ€ÑÐµÐ¼ Ð¸Ð·Ð¼ÐµÐ½ÐµÐ½Ð¸Ñ
+                    const oldTask = oldMap.get(id);
+                    if (oldTask.date !== task.date || oldTask.expired !== task.expired) {
+                        changed.push(task);
+                    }
+                }
+            }
+            
+            return { added, removed, changed };
+        }
+
+        // Ð—Ð°Ð³Ñ€ÑƒÐ·ÐºÐ° ÑÐ¿Ð¸ÑÐºÐ° ÑÐ¾Ñ‚Ñ€ÑƒÐ´Ð½Ð¸ÐºÐ¾Ð² Ð¿Ñ€Ð¸ ÑÑ‚Ð°Ñ€Ñ‚Ðµ
+        async function loadEmployees() {
+            try {
+                const response = await fetch('/api/employees');
+                employees = await response.json();
+                
+                // ÐŸÑ€Ð¾Ð²ÐµÑ€ÑÐµÐ¼, ÐµÑÑ‚ÑŒ Ð»Ð¸ Ð³Ð»Ð°Ð²Ð½Ñ‹Ð¹ ÑŽÐ·ÐµÑ€ Ð² ÑÐ¿Ð¸ÑÐºÐµ
+                const mainUserExists = employees.some(e => e.user_id === MY_USER_ID);
+                
+                if (!mainUserExists) {
+                    // Ð”Ð¾Ð±Ð°Ð²Ð»ÑÐµÐ¼ Ð³Ð»Ð°Ð²Ð½Ð¾Ð³Ð¾ ÑŽÐ·ÐµÑ€Ð° Ð°Ð²Ñ‚Ð¾Ð¼Ð°Ñ‚Ð¸Ñ‡ÐµÑÐºÐ¸
+                    try {
+                        const addResponse = await fetch('/api/employees', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ user_id: MY_USER_ID, name: MY_USER_NAME })
+                        });
+                        if (addResponse.ok) {
+                            const newEmployee = await addResponse.json();
+                            employees.unshift(newEmployee); // Ð”Ð¾Ð±Ð°Ð²Ð»ÑÐµÐ¼ Ð² Ð½Ð°Ñ‡Ð°Ð»Ð¾
+                        }
+                    } catch (e) {
+                        console.error('ÐÐµ ÑƒÐ´Ð°Ð»Ð¾ÑÑŒ Ð´Ð¾Ð±Ð°Ð²Ð¸Ñ‚ÑŒ Ð³Ð»Ð°Ð²Ð½Ð¾Ð³Ð¾ ÑŽÐ·ÐµÑ€Ð°:', e);
+                    }
+                } else {
+                    // ÐŸÐµÑ€ÐµÐ¼ÐµÑ‰Ð°ÐµÐ¼ Ð³Ð»Ð°Ð²Ð½Ð¾Ð³Ð¾ ÑŽÐ·ÐµÑ€Ð° Ð² Ð½Ð°Ñ‡Ð°Ð»Ð¾ ÑÐ¿Ð¸ÑÐºÐ°
+                    const mainUserIndex = employees.findIndex(e => e.user_id === MY_USER_ID);
+                    if (mainUserIndex > 0) {
+                        const [mainUser] = employees.splice(mainUserIndex, 1);
+                        employees.unshift(mainUser);
+                    }
+                }
+                
+                renderEmployees();
+                
+                // Ð•ÑÐ»Ð¸ Ð½Ð¸Ñ‡ÐµÐ³Ð¾ Ð½Ðµ Ð²Ñ‹Ð±Ñ€Ð°Ð½Ð¾, Ð²Ñ‹Ð±Ð¸Ñ€Ð°ÐµÐ¼ Ð³Ð»Ð°Ð²Ð½Ð¾Ð³Ð¾ ÑŽÐ·ÐµÑ€Ð°
+                if (employees.length > 0 && !selectedUserId) {
+                    selectEmployee(MY_USER_ID);
+                }
+            } catch (error) {
+                console.error('ÐžÑˆÐ¸Ð±ÐºÐ° Ð·Ð°Ð³Ñ€ÑƒÐ·ÐºÐ¸ ÑÐ¾Ñ‚Ñ€ÑƒÐ´Ð½Ð¸ÐºÐ¾Ð²:', error);
+            }
+        }
+
+        // ÐžÑ‚Ñ€Ð¸ÑÐ¾Ð²ÐºÐ° ÑÐ¿Ð¸ÑÐºÐ° ÑÐ¾Ñ‚Ñ€ÑƒÐ´Ð½Ð¸ÐºÐ¾Ð²
+        function renderEmployees() {
+            const container = document.getElementById('employeesList');
+            
+            if (employees.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state" style="padding: 50px 20px;">
+                        <p style="color: var(--text-muted); font-size: 14px;">
+                            ÐÐµÑ‚ Ð´Ð¾Ð±Ð°Ð²Ð»ÐµÐ½Ð½Ñ‹Ñ… ÑÐ¾Ñ‚Ñ€ÑƒÐ´Ð½Ð¸ÐºÐ¾Ð².<br>
+                            Ð”Ð¾Ð±Ð°Ð²ÑŒÑ‚Ðµ Ð¿ÐµÑ€Ð²Ð¾Ð³Ð¾ Ð²Ñ‹ÑˆÐµ â†‘
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = employees.map((emp, index) => {
+                const isMainUser = emp.user_id === MY_USER_ID;
+                return `
+                <div class="employee-card ${selectedUserId === emp.user_id ? 'active' : ''} ${isMainUser ? 'main-user' : ''}" 
+                     onclick="selectEmployee('${emp.user_id}')" 
+                     data-user-id="${emp.user_id}"
+                     style="animation-delay: ${index * 0.05}s">
+                    <div class="employee-header">
+                        <span class="employee-id">${isMainUser ? 'ðŸ‘‘ ' : ''}${emp.name || 'ID: ' + emp.user_id}</span>
+                        <span class="task-badge" data-tasks-count="${emp.user_id}">
+                            ${emp.tasks_count > 0 ? 'ðŸ”¥ ' + emp.tasks_count : '0'} Ð·Ð°Ð´Ð°Ñ‡
+                            ${emp.expired_count > 0 ? '<span class="expired-badge">ðŸ”´ ' + emp.expired_count + '</span>' : ''}
+                        </span>
+                    </div>
+                    <div class="employee-footer">
+                        <span style="font-size: 11px; color: var(--text-muted);">ID: ${emp.user_id}</span>
+                        ${isMainUser ? '' : `<button class="btn btn-danger" onclick="event.stopPropagation(); deleteEmployee('${emp.user_id}')">ðŸ—‘ï¸</button>`}
+                    </div>
+                </div>
+            `}).join('');
+        }
+        
+        // ÐžÐ±Ð½Ð¾Ð²Ð¸Ñ‚ÑŒ ÑÑ‡Ñ‘Ñ‚Ñ‡Ð¸Ðº Ð·Ð°Ð´Ð°Ñ‡ Ñƒ ÐºÐ¾Ð½ÐºÑ€ÐµÑ‚Ð½Ð¾Ð³Ð¾ ÑÐ¾Ñ‚Ñ€ÑƒÐ´Ð½Ð¸ÐºÐ° (Ð±ÐµÐ· Ð¿ÐµÑ€ÐµÑ€ÐµÐ½Ð´ÐµÑ€Ð° Ð²ÑÐµÐ³Ð¾ ÑÐ¿Ð¸ÑÐºÐ°)
+        function updateEmployeeTaskCount(userId, tasksCount, expiredCount) {
+            const badge = document.querySelector(`[data-tasks-count="${userId}"]`);
+            if (badge) {
+                badge.innerHTML = `
+                    ${tasksCount > 0 ? 'ðŸ”¥ ' + tasksCount : '0'} Ð·Ð°Ð´Ð°Ñ‡
+                    ${expiredCount > 0 ? '<span class="expired-badge">ðŸ”´ ' + expiredCount + '</span>' : ''}
+                `;
+                // ÐÐ½Ð¸Ð¼Ð°Ñ†Ð¸Ñ Ð¾Ð±Ð½Ð¾Ð²Ð»ÐµÐ½Ð¸Ñ
+                badge.style.transform = 'scale(1.1)';
+                setTimeout(() => badge.style.transform = 'scale(1)', 200);
+            }
+            
+            // ÐžÐ±Ð½Ð¾Ð²Ð»ÑÐµÐ¼ Ð´Ð°Ð½Ð½Ñ‹Ðµ Ð² Ð¼Ð°ÑÑÐ¸Ð²Ðµ employees
+            const emp = employees.find(e => e.user_id === userId);
+            if (emp) {
+                emp.tasks_count = tasksCount;
+                emp.expired_count = expiredCount;
+            }
+        }
+
+        // Ð”Ð¾Ð±Ð°Ð²Ð»ÐµÐ½Ð¸Ðµ ÑÐ¾Ñ‚Ñ€ÑƒÐ´Ð½Ð¸ÐºÐ°
+        async function addEmployee() {
+            const idInput = document.getElementById('employeeId');
+            const nameInput = document.getElementById('employeeName');
+            const userId = idInput.value.trim();
+            const userName = nameInput.value.trim();
+
+            if (!userId) {
+                alert('Ð’Ð²ÐµÐ´Ð¸Ñ‚Ðµ ID ÑÐ¾Ñ‚Ñ€ÑƒÐ´Ð½Ð¸ÐºÐ°');
+                idInput.focus();
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/employees', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ user_id: userId, name: userName })
+                });
+
+                if (response.ok) {
+                    idInput.value = '';
+                    nameInput.value = '';
+                    await loadEmployees();
+            loadManagersForSelect(); // Загружаем менеджеров для выпадающего списка
+                    selectEmployee(userId);
+                } else {
+                    const error = await response.json();
+                    alert(error.error || 'ÐžÑˆÐ¸Ð±ÐºÐ° Ð´Ð¾Ð±Ð°Ð²Ð»ÐµÐ½Ð¸Ñ ÑÐ¾Ñ‚Ñ€ÑƒÐ´Ð½Ð¸ÐºÐ°');
+                }
+            } catch (error) {
+                alert('ÐžÑˆÐ¸Ð±ÐºÐ°: ' + error.message);
+            }
+        }
+
+        // Ð£Ð´Ð°Ð»ÐµÐ½Ð¸Ðµ ÑÐ¾Ñ‚Ñ€ÑƒÐ´Ð½Ð¸ÐºÐ°
+        async function deleteEmployee(userId) {
+            if (!confirm(`Ð£Ð´Ð°Ð»Ð¸Ñ‚ÑŒ ÑÐ¾Ñ‚Ñ€ÑƒÐ´Ð½Ð¸ÐºÐ° ${userId}?`)) return;
+
+            try {
+                await fetch(`/api/employees/${userId}`, {
+                    method: 'DELETE'
+                });
+
+                if (selectedUserId === userId) {
+                    selectedUserId = null;
+                    showEmptyState();
+                }
+
+                await loadEmployees();
+            loadManagersForSelect(); // Загружаем менеджеров для выпадающего списка
+            } catch (error) {
+                alert('ÐžÑˆÐ¸Ð±ÐºÐ° ÑƒÐ´Ð°Ð»ÐµÐ½Ð¸Ñ: ' + error.message);
+            }
+        }
+
+        // Ð’Ñ‹Ð±Ð¾Ñ€ ÑÐ¾Ñ‚Ñ€ÑƒÐ´Ð½Ð¸ÐºÐ°
+        function selectEmployee(userId) {
+            const isNewEmployee = selectedUserId !== userId;
+            selectedUserId = userId;
+            
+            // ÐžÐ±Ð½Ð¾Ð²Ð»ÑÐµÐ¼ Ð°ÐºÑ‚Ð¸Ð²Ð½Ñ‹Ð¹ ÐºÐ»Ð°ÑÑ Ð±ÐµÐ· Ð¿Ð¾Ð»Ð½Ð¾Ð³Ð¾ Ð¿ÐµÑ€ÐµÑ€ÐµÐ½Ð´ÐµÑ€Ð°
+            document.querySelectorAll('.employee-card').forEach(card => {
+                card.classList.toggle('active', card.dataset.userId === userId);
+            });
+            
+            // Ð•ÑÐ»Ð¸ ÐµÑÑ‚ÑŒ ÐºÐµÑˆ â€” Ð¿Ð¾ÐºÐ°Ð·Ñ‹Ð²Ð°ÐµÐ¼ ÑÑ€Ð°Ð·Ñƒ, Ð¿Ð¾Ñ‚Ð¾Ð¼ Ð¾Ð±Ð½Ð¾Ð²Ð»ÑÐµÐ¼ Ð² Ñ„Ð¾Ð½Ðµ
+            if (isNewEmployee && tasksCache[userId]) {
+                renderTasksFromCache(userId);
+                loadTasks(userId, false); // Ñ‚Ð¸Ñ…Ð¾Ðµ Ð¾Ð±Ð½Ð¾Ð²Ð»ÐµÐ½Ð¸Ðµ Ð² Ñ„Ð¾Ð½Ðµ
+            } else {
+                loadTasks(userId, isNewEmployee); // loader Ñ‚Ð¾Ð»ÑŒÐºÐ¾ ÐµÑÐ»Ð¸ Ð½ÐµÑ‚ ÐºÐµÑˆÐ°
+            }
+            
+            // Ð—Ð°Ð¿ÑƒÑÐºÐ°ÐµÐ¼ Ð°Ð²Ñ‚Ð¾Ð¾Ð±Ð½Ð¾Ð²Ð»ÐµÐ½Ð¸Ðµ Ð’Ð¡Ð•Ð¥ ÑÐ¾Ñ‚Ñ€ÑƒÐ´Ð½Ð¸ÐºÐ¾Ð² (ÐµÑÐ»Ð¸ ÐµÑ‰Ñ‘ Ð½Ðµ Ð·Ð°Ð¿ÑƒÑ‰ÐµÐ½Ð¾)
+            startAutoUpdateAll();
+        }
+        
+        // ÐÐ²Ñ‚Ð¾Ð¾Ð±Ð½Ð¾Ð²Ð»ÐµÐ½Ð¸Ðµ Ð’Ð¡Ð•Ð¥ ÑÐ¾Ñ‚Ñ€ÑƒÐ´Ð½Ð¸ÐºÐ¾Ð² ÐºÐ°Ð¶Ð´Ñ‹Ðµ 30 ÑÐµÐºÑƒÐ½Ð´
+        function startAutoUpdateAll() {
+            if (autoUpdateInterval) return; // Ð£Ð¶Ðµ Ð·Ð°Ð¿ÑƒÑ‰ÐµÐ½Ð¾
+            
+            autoUpdateInterval = setInterval(async () => {
+                console.log('ðŸ”„ ÐÐ²Ñ‚Ð¾Ð¾Ð±Ð½Ð¾Ð²Ð»ÐµÐ½Ð¸Ðµ Ð²ÑÐµÑ… ÑÐ¾Ñ‚Ñ€ÑƒÐ´Ð½Ð¸ÐºÐ¾Ð²...');
+                
+                for (const emp of employees) {
+                    await loadTasks(emp.user_id, false);
+                    // ÐÐµÐ±Ð¾Ð»ÑŒÑˆÐ°Ñ Ð¿Ð°ÑƒÐ·Ð° Ð¼ÐµÐ¶Ð´Ñƒ Ð·Ð°Ð¿Ñ€Ð¾ÑÐ°Ð¼Ð¸ Ñ‡Ñ‚Ð¾Ð±Ñ‹ Ð½Ðµ Ð½Ð°Ð³Ñ€ÑƒÐ¶Ð°Ñ‚ÑŒ ÑÐµÑ€Ð²ÐµÑ€
+                    await new Promise(r => setTimeout(r, 500));
+                }
+                
+                // ÐžÐ±Ð½Ð¾Ð²Ð»ÑÐµÐ¼ Ð·Ð°Ð³Ð¾Ð»Ð¾Ð²Ð¾Ðº Ð²ÐºÐ»Ð°Ð´ÐºÐ¸
+                updatePageTitle();
+                
+            }, AUTO_UPDATE_INTERVAL);
+        }
+        
+        // Ð ÐµÐ½Ð´ÐµÑ€ Ð·Ð°Ð´Ð°Ñ‡ Ð¸Ð· ÐºÐµÑˆÐ° (Ð¼Ð³Ð½Ð¾Ð²ÐµÐ½Ð½Ð¾)
+        function renderTasksFromCache(userId) {
+            const cached = tasksCache[userId];
+            if (!cached) return;
+            
+            const container = document.getElementById('tasksContainer');
+            const title = document.getElementById('contentTitle');
+            
+            const employee = employees.find(e => e.user_id === userId);
+            const employeeName = employee?.name || `ID: ${userId}`;
+            title.textContent = `Ð—Ð°Ð´Ð°Ñ‡Ð¸: ${employeeName}`;
+            
+            renderTasksTable(container, cached.tasks);
+        }
+        
+        // ÐžÐ±Ñ‰Ð°Ñ Ñ„ÑƒÐ½ÐºÑ†Ð¸Ñ Ñ€ÐµÐ½Ð´ÐµÑ€Ð° Ñ‚Ð°Ð±Ð»Ð¸Ñ†Ñ‹ Ð·Ð°Ð´Ð°Ñ‡
+        function renderTasksTable(container, tasks, animate = true) {
+            if (tasks.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <h3>Ð—Ð°Ð´Ð°Ñ‡ Ð½ÐµÑ‚</h3>
+                        <p>Ð£ ÑÑ‚Ð¾Ð³Ð¾ ÑÐ¾Ñ‚Ñ€ÑƒÐ´Ð½Ð¸ÐºÐ° Ð¿Ð¾ÐºÐ° Ð½ÐµÑ‚ Ð°ÐºÑ‚Ð¸Ð²Ð½Ñ‹Ñ… Ð·Ð°Ð´Ð°Ñ‡</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = `
+                <div class="actions-panel" id="actionsPanel" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: var(--card-bg); border-radius: 8px; margin-bottom: 12px; border: 1px solid var(--border-color);">
+                        <span id="selectedCount" style="font-weight: 500;">Выбрано: 0</span>
+                        <button class="btn" onclick="reassignToMe()" disabled id="btnToMe" style="padding: 6px 12px;">На себя</button>
+                        <button class="btn" onclick="reassignToSM1()" disabled id="btnToSM1" style="padding: 6px 12px;">На СМ1</button>
+                        <select id="selectResponsible" onchange="reassignToSelected()" disabled style="padding: 6px 12px; background: var(--input-bg); border: 1px solid var(--border-color); border-radius: 6px; color: var(--text-color);">
+                            <option value="">Выбрать ответственного...</option>
+                        </select>
+                        <button class="btn" onclick="clearSelection()" disabled id="btnClear" style="padding: 6px 12px;">Отмена</button>
+                    </div>
+                    <div class="table-container">
+                    <table class="tasks-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 40px;"><input type="checkbox" onclick="toggleSelectAll(this)" title="Выбрать все"></th>
+                                <th>ID</th>
+                                <th>Ð¡Ð´ÐµÐ»ÐºÐ°</th>
+                                <th>Ð—Ð°Ð´Ð°Ñ‡Ð°</th>
+                                <th>Ð”Ð°Ñ‚Ð°</th>
+                                <th>ÐžÑ‚Ð²ÐµÑ‚ÑÑ‚Ð²ÐµÐ½Ð½Ñ‹Ð¹</th>
+                                <th>Ð¡Ñ‚Ð°Ñ‚ÑƒÑ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tasksTableBody">
+                            ${tasks.map((task, index) => `
+                                <tr data-task-id="${task.id}" ${animate ? `style="animation: fadeInUp 0.5s ease-out forwards; animation-delay: ${index * 0.04}s"` : ''}>
+                                    <td onclick="event.stopPropagation()"><input type="checkbox" class="task-checkbox" data-task-id="${task.id}" onchange="toggleTaskSelection(${task.id})"></td>
+                                    <td onclick="openLeadCard(${task.lead_id})" style="cursor:pointer">${task.id}</td>
+                                    <td onclick="openLeadCard(${task.lead_id})" style="cursor:pointer">
+                                        <a href="${task.lead_url}" onclick="event.stopPropagation()" target="_blank" class="task-link">
+                                            ${task.lead_name}
+                                        </a>
+                                    </td>
+                                    <td onclick="openLeadCard(${task.lead_id})" style="cursor:pointer">${task.task_text}</td>
+                                    <td onclick="openLeadCard(${task.lead_id})" style="cursor:pointer">${task.date}</td>
+                                    <td onclick="openLeadCard(${task.lead_id})" style="cursor:pointer">${task.responsible}</td>
+                                    <td class="${task.expired ? 'status-expired' : 'status-active'}">
+                                        ${task.expired ? 'ðŸ”´ ÐŸÑ€Ð¾ÑÑ€Ð¾Ñ‡ÐµÐ½Ð°' : 'âœ… ÐÐºÑ‚Ð¸Ð²Ð½Ð°'}
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+        
+        // Diff-Ð¾Ð±Ð½Ð¾Ð²Ð»ÐµÐ½Ð¸Ðµ Ñ‚Ð°Ð±Ð»Ð¸Ñ†Ñ‹ (Ð±ÐµÐ· Ð¿Ð¾Ð»Ð½Ð¾Ð³Ð¾ Ð¿ÐµÑ€ÐµÑ€ÐµÐ½Ð´ÐµÑ€Ð°)
+        function updateTasksTableDiff(container, oldTasks, newTasks, diff) {
+            const tbody = container.querySelector('#tasksTableBody');
+            if (!tbody) {
+                // ÐÐµÑ‚ Ñ‚Ð°Ð±Ð»Ð¸Ñ†Ñ‹ â€” Ñ€ÐµÐ½Ð´ÐµÑ€Ð¸Ð¼ Ð¿Ð¾Ð»Ð½Ð¾ÑÑ‚ÑŒÑŽ
+                renderTasksTable(container, newTasks, true);
+                return;
+            }
+            
+            // Ð£Ð´Ð°Ð»ÑÐµÐ¼ Ð¸ÑÑ‡ÐµÐ·Ð½ÑƒÐ²ÑˆÐ¸Ðµ ÑÑ‚Ñ€Ð¾ÐºÐ¸ Ñ Ð°Ð½Ð¸Ð¼Ð°Ñ†Ð¸ÐµÐ¹
+            for (const task of diff.removed) {
+                const row = tbody.querySelector(`tr[data-task-id="${task.id}"]`);
+                if (row) {
+                    row.classList.add('task-row-exit');
+                    setTimeout(() => row.remove(), 300);
+                }
+            }
+            
+            // Ð”Ð¾Ð±Ð°Ð²Ð»ÑÐµÐ¼ Ð½Ð¾Ð²Ñ‹Ðµ ÑÑ‚Ñ€Ð¾ÐºÐ¸ Ñ Ð°Ð½Ð¸Ð¼Ð°Ñ†Ð¸ÐµÐ¹
+            for (const task of diff.added) {
+                const newRow = document.createElement('tr');
+                newRow.dataset.taskId = task.id;
+                newRow.classList.add('task-row-enter');
+                newRow.innerHTML = `
+                    <td onclick="event.stopPropagation()"><input type="checkbox" class="task-checkbox" data-task-id="${task.id}" onchange="toggleTaskSelection(${task.id})"></td>
+                                    <td onclick="openLeadCard(${task.lead_id})" style="cursor:pointer">${task.id}</td>
+                    <td>
+                        <a href="${task.lead_url}" target="_blank" class="task-link">
+                            ${task.lead_name}
+                        </a>
+                    </td>
+                    <td onclick="openLeadCard(${task.lead_id})" style="cursor:pointer">${task.task_text}</td>
+                    <td onclick="openLeadCard(${task.lead_id})" style="cursor:pointer">${task.date}</td>
+                    <td onclick="openLeadCard(${task.lead_id})" style="cursor:pointer">${task.responsible}</td>
+                    <td class="${task.expired ? 'status-expired' : 'status-active'}">
+                        ${task.expired ? 'ðŸ”´ ÐŸÑ€Ð¾ÑÑ€Ð¾Ñ‡ÐµÐ½Ð°' : 'âœ… ÐÐºÑ‚Ð¸Ð²Ð½Ð°'}
+                    </td>
+                `;
+                tbody.insertBefore(newRow, tbody.firstChild);
+                setTimeout(() => newRow.classList.remove('task-row-enter'), 300);
+            }
+            
+            // ÐžÐ±Ð½Ð¾Ð²Ð»ÑÐµÐ¼ Ð¸Ð·Ð¼ÐµÐ½Ð¸Ð²ÑˆÐ¸ÐµÑÑ ÑÑ‚Ñ€Ð¾ÐºÐ¸
+            for (const task of diff.changed) {
+                const row = tbody.querySelector(`tr[data-task-id="${task.id}"]`);
+                if (row) {
+                    row.classList.add('task-row-update');
+                    // ÐžÐ±Ð½Ð¾Ð²Ð»ÑÐµÐ¼ Ñ‚Ð¾Ð»ÑŒÐºÐ¾ Ð¸Ð·Ð¼ÐµÐ½Ð¸Ð²ÑˆÐ¸ÐµÑÑ ÑÑ‡ÐµÐ¹ÐºÐ¸
+                    const cells = row.querySelectorAll('td');
+                    cells[3].textContent = task.date;
+                    cells[5].className = task.expired ? 'status-expired' : 'status-active';
+                    cells[5].textContent = task.expired ? 'ðŸ”´ ÐŸÑ€Ð¾ÑÑ€Ð¾Ñ‡ÐµÐ½Ð°' : 'âœ… ÐÐºÑ‚Ð¸Ð²Ð½Ð°';
+                    setTimeout(() => row.classList.remove('task-row-update'), 500);
+                }
+            }
+            
+            // Ð•ÑÐ»Ð¸ ÑÐ¿Ð¸ÑÐ¾Ðº ÑÑ‚Ð°Ð» Ð¿ÑƒÑÑ‚Ñ‹Ð¼
+            if (newTasks.length === 0) {
+                setTimeout(() => renderTasksTable(container, [], false), 350);
+            }
+        }
+
+        // Ð—Ð°Ð³Ñ€ÑƒÐ·ÐºÐ° Ð·Ð°Ð´Ð°Ñ‡
+        async function loadTasks(userId, showLoader = null) {
+            const container = document.getElementById('tasksContainer');
+            const title = document.getElementById('contentTitle');
+            
+            // ÐÐ°Ñ…Ð¾Ð´Ð¸Ð¼ Ð¸Ð¼Ñ ÑÐ¾Ñ‚Ñ€ÑƒÐ´Ð½Ð¸ÐºÐ°
+            const employee = employees.find(e => e.user_id === userId);
+            const employeeName = employee?.name || `ID: ${userId}`;
+            title.textContent = `Ð—Ð°Ð´Ð°Ñ‡Ð¸: ${employeeName}`;
+            
+            // ÐŸÐ¾ÐºÐ°Ð·Ñ‹Ð²Ð°ÐµÐ¼ loader Ñ‚Ð¾Ð»ÑŒÐºÐ¾ ÐµÑÐ»Ð¸ Ð½ÐµÑ‚ ÐºÐµÑˆÐ° Ð¸ ÑÐ²Ð½Ð¾ Ð·Ð°Ð¿Ñ€Ð¾ÑˆÐµÐ½Ð¾
+            const hasCache = !!tasksCache[userId];
+            const shouldShowLoader = showLoader === true && !hasCache;
+            
+            if (shouldShowLoader) {
+                container.innerHTML = `
+                    <div class="loading">
+                        <div class="spinner"></div>
+                        Ð—Ð°Ð³Ñ€ÑƒÐ·ÐºÐ° Ð·Ð°Ð´Ð°Ñ‡...
+                    </div>
+                `;
+            }
+            // ÐÐµ Ð·Ð°Ñ‚ÐµÐ¼Ð½ÑÐµÐ¼ Ð¿Ñ€Ð¸ diff-Ð¾Ð±Ð½Ð¾Ð²Ð»ÐµÐ½Ð¸Ð¸ â€” Ð¾Ð½Ð¾ Ð¸ Ñ‚Ð°Ðº Ð½ÐµÐ·Ð°Ð¼ÐµÑ‚Ð½Ð¾Ðµ
+
+            try {
+                const response = await fetch(`/api/tasks/${userId}`);
+                const data = await response.json();
+
+                if (data.error) {
+                    container.innerHTML = `
+                        <div class="error-message">
+                            âŒ ÐžÑˆÐ¸Ð±ÐºÐ°: ${data.error}
+                        </div>
+                    `;
+                    return;
+                }
+
+                const newTasks = data.tasks || [];
+                const oldTasks = tasksCache[userId]?.tasks || [];
+                
+                // Ð’Ñ‹Ñ‡Ð¸ÑÐ»ÑÐµÐ¼ diff (ÑÑ‚Ð¾ Ñ‚Ð°ÐºÐ¶Ðµ Ð·Ð°Ð¿Ð¸ÑˆÐµÑ‚ Ð² Ð¸ÑÑ‚Ð¾Ñ€Ð¸ÑŽ ÐµÑÐ»Ð¸ Ð½ÑƒÐ¶Ð½Ð¾)
+                const diff = diffTasks(oldTasks, newTasks, userId);
+                
+                // Ð¡Ð¾Ñ…Ñ€Ð°Ð½ÑÐµÐ¼ Ð² ÐºÐµÑˆ
+                tasksCache[userId] = {
+                    tasks: newTasks,
+                    expired_count: data.expired_count || 0,
+                    loadedAt: Date.now()
+                };
+                
+                // Ð ÐµÐ½Ð´ÐµÑ€Ð¸Ð¼ Ñ‚Ð¾Ð»ÑŒÐºÐ¾ ÐµÑÐ»Ð¸ ÑÑ‚Ð¾ Ñ‚ÐµÐºÑƒÑ‰Ð¸Ð¹ Ð²Ñ‹Ð±Ñ€Ð°Ð½Ð½Ñ‹Ð¹ ÑÐ¾Ñ‚Ñ€ÑƒÐ´Ð½Ð¸Ðº
+                if (selectedUserId === userId) {
+                    // Ð•ÑÐ»Ð¸ ÐµÑÑ‚ÑŒ Ð¸Ð·Ð¼ÐµÐ½ÐµÐ½Ð¸Ñ â€” Ð¸ÑÐ¿Ð¾Ð»ÑŒÐ·ÑƒÐµÐ¼ diff-Ð¾Ð±Ð½Ð¾Ð²Ð»ÐµÐ½Ð¸Ðµ
+                    if (diff.added.length > 0 || diff.removed.length > 0 || diff.changed.length > 0) {
+                        if (container.querySelector('#tasksTableBody')) {
+                            updateTasksTableDiff(container, oldTasks, newTasks, diff);
+                        } else {
+                            renderTasksTable(container, newTasks, !hasCache);
+                        }
+                    } else if (!container.querySelector('.tasks-table')) {
+                        // Ð¢Ð°Ð±Ð»Ð¸Ñ†Ñ‹ Ð½ÐµÑ‚ â€” Ñ€ÐµÐ½Ð´ÐµÑ€Ð¸Ð¼
+                        renderTasksTable(container, newTasks, true);
+                    }
+                    // Ð•ÑÐ»Ð¸ Ð½Ð¸Ñ‡ÐµÐ³Ð¾ Ð½Ðµ Ð¸Ð·Ð¼ÐµÐ½Ð¸Ð»Ð¾ÑÑŒ Ð¸ Ñ‚Ð°Ð±Ð»Ð¸Ñ†Ð° ÐµÑÑ‚ÑŒ â€” Ð½Ð¸Ñ‡ÐµÐ³Ð¾ Ð½Ðµ Ð´ÐµÐ»Ð°ÐµÐ¼!
+                }
+
+                // ÐžÐ±Ð½Ð¾Ð²Ð»ÑÐµÐ¼ ÑÑ‡Ñ‘Ñ‚Ñ‡Ð¸Ðº Ð² ÐºÐ°Ñ€Ñ‚Ð¾Ñ‡ÐºÐµ ÑÐ¾Ñ‚Ñ€ÑƒÐ´Ð½Ð¸ÐºÐ°
+                updateEmployeeTaskCount(userId, newTasks.length, data.expired_count || 0);
+                
+            } catch (error) {
+                container.innerHTML = `
+                    <div class="error-message">
+                        âŒ ÐžÑˆÐ¸Ð±ÐºÐ° Ð·Ð°Ð³Ñ€ÑƒÐ·ÐºÐ¸: ${error.message}
+                    </div>
+                `;
+            }
+        }
+
+        // ÐŸÐ¾ÐºÐ°Ð·Ð°Ñ‚ÑŒ Ð¿ÑƒÑÑ‚Ð¾Ðµ ÑÐ¾ÑÑ‚Ð¾ÑÐ½Ð¸Ðµ
+        function showEmptyState() {
+            const container = document.getElementById('tasksContainer');
+            const title = document.getElementById('contentTitle');
+            
+            title.textContent = 'Ð’Ñ‹Ð±ÐµÑ€Ð¸Ñ‚Ðµ ÑÐ¾Ñ‚Ñ€ÑƒÐ´Ð½Ð¸ÐºÐ°';
+            
+            container.innerHTML = `
+                <div class="empty-state">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                    </svg>
+                    <h3>Ð’Ñ‹Ð±ÐµÑ€Ð¸Ñ‚Ðµ ÑÐ¾Ñ‚Ñ€ÑƒÐ´Ð½Ð¸ÐºÐ° Ð¸Ð· ÑÐ¿Ð¸ÑÐºÐ° ÑÐ»ÐµÐ²Ð°</h3>
+                    <p>Ð§Ñ‚Ð¾Ð±Ñ‹ ÑƒÐ²Ð¸Ð´ÐµÑ‚ÑŒ Ð·Ð°Ð´Ð°Ñ‡Ð¸, Ð´Ð¾Ð±Ð°Ð²ÑŒÑ‚Ðµ ÑÐ¾Ñ‚Ñ€ÑƒÐ´Ð½Ð¸ÐºÐ° Ð¿Ð¾ ID</p>
+                </div>
+            `;
+        }
+
+        // ÐžÐ±Ð½Ð¾Ð²Ð¸Ñ‚ÑŒ Ð²ÑÑ‘ â€” Ñ Ð²Ð¸Ð·ÑƒÐ°Ð»ÑŒÐ½Ñ‹Ð¼ Ð¿Ñ€Ð¾Ð³Ñ€ÐµÑÑÐ¾Ð¼
+        async function refreshAll() {
+            const btn = document.querySelector('.btn-primary');
+            const originalText = btn.innerHTML;
+            
+            // Ð‘Ð»Ð¾ÐºÐ¸Ñ€ÑƒÐµÐ¼ ÐºÐ½Ð¾Ð¿ÐºÑƒ Ð¸ Ð¿Ð¾ÐºÐ°Ð·Ñ‹Ð²Ð°ÐµÐ¼ Ð¿Ñ€Ð¾Ñ†ÐµÑÑ
+            btn.disabled = true;
+            btn.innerHTML = 'â³ ÐžÐ±Ð½Ð¾Ð²Ð»ÐµÐ½Ð¸Ðµ...';
+            
+            try {
+                const total = employees.length;
+                let completed = 0;
+                
+                // ÐžÐ±Ð½Ð¾Ð²Ð»ÑÐµÐ¼ ÐºÐ°Ð¶Ð´Ð¾Ð³Ð¾ ÑÐ¾Ñ‚Ñ€ÑƒÐ´Ð½Ð¸ÐºÐ° Ð¿Ð¾ÑÐ»ÐµÐ´Ð¾Ð²Ð°Ñ‚ÐµÐ»ÑŒÐ½Ð¾
+                for (const emp of employees) {
+                    btn.innerHTML = `â³ ${completed + 1}/${total}...`;
+                    
+                    // Ð—Ð°Ð³Ñ€ÑƒÐ¶Ð°ÐµÐ¼ Ð·Ð°Ð´Ð°Ñ‡Ð¸ (ÑÑ‚Ð¾ Ð¾Ð±Ð½Ð¾Ð²Ð¸Ñ‚ ÐºÐµÑˆ Ð¸ ÑÑ‡Ñ‘Ñ‚Ñ‡Ð¸Ðº Ð² ÐºÐ°Ñ€Ñ‚Ð¾Ñ‡ÐºÐµ)
+                    await loadTasks(emp.user_id, false);
+                    
+                    completed++;
+                }
+                
+                // Ð•ÑÐ»Ð¸ Ð²Ñ‹Ð±Ñ€Ð°Ð½ ÑÐ¾Ñ‚Ñ€ÑƒÐ´Ð½Ð¸Ðº â€” Ð¾Ð±Ð½Ð¾Ð²Ð»ÑÐµÐ¼ ÐµÐ³Ð¾ Ñ‚Ð°Ð±Ð»Ð¸Ñ†Ñƒ
+                if (selectedUserId && tasksCache[selectedUserId]) {
+                    const container = document.getElementById('tasksContainer');
+                    renderTasksTable(container, tasksCache[selectedUserId].tasks, false);
+                }
+                
+                btn.innerHTML = 'âœ… Ð“Ð¾Ñ‚Ð¾Ð²Ð¾!';
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                }, 1500);
+                
+            } catch (error) {
+                btn.innerHTML = 'âŒ ÐžÑˆÐ¸Ð±ÐºÐ°';
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                }, 2000);
+                console.error('ÐžÑˆÐ¸Ð±ÐºÐ° Ð¾Ð±Ð½Ð¾Ð²Ð»ÐµÐ½Ð¸Ñ:', error);
+            }
+        }
+
+        // ÐŸÐµÑ€ÐµÐºÐ»ÑŽÑ‡Ð°Ñ‚ÐµÐ»ÑŒ Ñ‚ÐµÐ¼Ñ‹
+        function toggleTheme() {
+            const body = document.body;
+            const currentTheme = body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            body.setAttribute('data-theme', newTheme);
+            const button = document.getElementById('themeToggle');
+            button.textContent = newTheme === 'dark' ? 'â˜€ï¸ Ð¡Ð²ÐµÑ‚Ð»Ð°Ñ Ñ‚ÐµÐ¼Ð°' : 'ðŸŒ™ Ð¢ÐµÐ¼Ð½Ð°Ñ Ñ‚ÐµÐ¼Ð°';
+            localStorage.setItem('tasksMonitorTheme', newTheme);
+        }
+        
+        // === Ð¤Ð£ÐÐšÐ¦Ð˜Ð˜ Ð˜Ð¡Ð¢ÐžÐ Ð˜Ð˜ ===
+        function openHistory() {
+            const modal = document.getElementById('historyModal');
+            const body = document.getElementById('historyBody');
+            const stats = document.getElementById('historyStats');
+            
+            if (taskHistory.length === 0) {
+                body.innerHTML = '<div class="history-empty">ðŸ“­ Ð˜ÑÑ‚Ð¾Ñ€Ð¸Ñ Ð¿ÑƒÑÑ‚Ð°<br><small>Ð—Ð´ÐµÑÑŒ Ð±ÑƒÐ´ÑƒÑ‚ Ð¾Ñ‚Ð¾Ð±Ñ€Ð°Ð¶Ð°Ñ‚ÑŒÑÑ Ð²ÑÐµ Ð·Ð°Ð´Ð°Ñ‡Ð¸, ÐºÐ¾Ñ‚Ð¾Ñ€Ñ‹Ðµ ÐºÐ¾Ð³Ð´Ð°-Ð»Ð¸Ð±Ð¾ Ð±Ñ‹Ð»Ð¸ Ñƒ Ð²Ð°Ñ</small></div>';
+            } else {
+                // Ð¡Ð¾Ñ€Ñ‚Ð¸Ñ€ÑƒÐµÐ¼ Ð¿Ð¾ Ð²Ñ€ÐµÐ¼ÐµÐ½Ð¸ (Ð½Ð¾Ð²Ñ‹Ðµ ÑÐ²ÐµÑ€Ñ…Ñƒ)
+                const sorted = [...taskHistory].reverse();
+                
+                body.innerHTML = `
+                    <div class="history-list">
+                        ${sorted.map(item => `
+                            <div class="history-item">
+                                <div class="history-item-header">
+                                    <span class="history-item-task">${item.task.task_text || 'â€”'}</span>
+                                    <span class="history-item-time">${formatHistoryTime(item.time)}</span>
+                                </div>
+                                <div class="history-item-lead">
+                                    <a href="${item.task.lead_url}" target="_blank">${item.task.lead_name}</a>
+                                </div>
+                                <div class="history-item-task-date">
+                                    ðŸ“… ${item.task.date || 'â€”'}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                
+                stats.innerHTML = `${taskHistory.length} Ð·Ð°Ð´Ð°Ñ‡ Ð² Ð¸ÑÑ‚Ð¾Ñ€Ð¸Ð¸`;
+            }
+            
+            modal.classList.add('active');
+        }
+        
+        function closeHistory() {
+            document.getElementById('historyModal').classList.remove('active');
+        }
+        
+        function clearHistory() {
+            if (confirm('ÐžÑ‡Ð¸ÑÑ‚Ð¸Ñ‚ÑŒ Ð²ÑÑŽ Ð¸ÑÑ‚Ð¾Ñ€Ð¸ÑŽ Ð·Ð°Ð´Ð°Ñ‡?')) {
+                taskHistory = [];
+                saveHistory();
+                closeHistory();
+            }
+        }
+        
+        function formatHistoryTime(timestamp) {
+            const date = new Date(timestamp);
+            const now = new Date();
+            const diff = now - date;
+            
+            if (diff < 60000) return 'Ñ‚Ð¾Ð»ÑŒÐºÐ¾ Ñ‡Ñ‚Ð¾';
+            if (diff < 3600000) return `${Math.floor(diff / 60000)} Ð¼Ð¸Ð½ Ð½Ð°Ð·Ð°Ð´`;
+            if (diff < 86400000) return `${Math.floor(diff / 3600000)} Ñ‡ Ð½Ð°Ð·Ð°Ð´`;
+            
+            return date.toLocaleDateString('ru-RU', { 
+                day: 'numeric', 
+                month: 'short',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+        
+        // Ð­ÐºÑÐ¿Ð¾Ñ€Ñ‚ Ð¸ÑÑ‚Ð¾Ñ€Ð¸Ð¸ Ð² CSV
+        function exportHistoryCSV() {
+            if (taskHistory.length === 0) {
+                alert('Ð˜ÑÑ‚Ð¾Ñ€Ð¸Ñ Ð¿ÑƒÑÑ‚Ð°');
+                return;
+            }
+            
+            const headers = ['Ð”Ð°Ñ‚Ð° Ð´Ð¾Ð±Ð°Ð²Ð»ÐµÐ½Ð¸Ñ', 'Ð¡Ð´ÐµÐ»ÐºÐ°', 'Ð—Ð°Ð´Ð°Ñ‡Ð°', 'Ð”Ð°Ñ‚Ð° Ð·Ð°Ð´Ð°Ñ‡Ð¸', 'Ð¡ÑÑ‹Ð»ÐºÐ°'];
+            const rows = taskHistory.map(item => [
+                new Date(item.time).toLocaleString('ru-RU'),
+                item.task.lead_name || '',
+                item.task.task_text || '',
+                item.task.date || '',
+                item.task.lead_url || ''
+            ]);
+            
+            const csvContent = [headers, ...rows]
+                .map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(','))
+                .join('\n');
+            
+            const blob = new Blob(['\ufeff' + csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `Ð¸ÑÑ‚Ð¾Ñ€Ð¸Ñ_Ð·Ð°Ð´Ð°Ñ‡_${new Date().toLocaleDateString('ru-RU')}.csv`;
+            link.click();
+        }
+
+        // Ð˜Ð½Ð¸Ñ†Ð¸Ð°Ð»Ð¸Ð·Ð°Ñ†Ð¸Ñ Ð¿Ñ€Ð¸ Ð·Ð°Ð³Ñ€ÑƒÐ·ÐºÐµ ÑÑ‚Ñ€Ð°Ð½Ð¸Ñ†Ñ‹
+        window.onload = async () => {
+            const savedTheme = localStorage.getItem('tasksMonitorTheme');
+            if (savedTheme === 'light') {
+                document.body.setAttribute('data-theme', 'light');
+                document.getElementById('themeToggle').textContent = 'ðŸŒ™ Ð¢ÐµÐ¼Ð½Ð°Ñ Ñ‚ÐµÐ¼Ð°';
+            }
+            // Ð¢Ñ‘Ð¼Ð½Ð°Ñ Ñ‚ÐµÐ¼Ð° Ð¿Ð¾ ÑƒÐ¼Ð¾Ð»Ñ‡Ð°Ð½Ð¸ÑŽ (ÑƒÐ¶Ðµ ÑƒÑÑ‚Ð°Ð½Ð¾Ð²Ð»ÐµÐ½Ð° Ð² HTML)
+            
+            loadHistory(); // Ð—Ð°Ð³Ñ€ÑƒÐ¶Ð°ÐµÐ¼ Ð¸ÑÑ‚Ð¾Ñ€Ð¸ÑŽ Ð¸Ð· localStorage
+            await loadEmployees();
+            loadManagersForSelect(); // Загружаем менеджеров для выпадающего списка
+            
+            // ÐžÐ±Ð½Ð¾Ð²Ð»ÑÐµÐ¼ Ð·Ð°Ð³Ð¾Ð»Ð¾Ð²Ð¾Ðº Ð²ÐºÐ»Ð°Ð´ÐºÐ¸
+            updatePageTitle();
+        };
+
+        // ÐžÑ‡Ð¸ÑÑ‚ÐºÐ° Ð¸Ð½Ñ‚ÐµÑ€Ð²Ð°Ð»Ð° Ð¿Ñ€Ð¸ Ð·Ð°ÐºÑ€Ñ‹Ñ‚Ð¸Ð¸
+        window.onbeforeunload = () => {
+            if (autoUpdateInterval) {
+                clearInterval(autoUpdateInterval);
+            }
+        };
+    
+        // === СМ1 ФУНКЦИИ ===
+        function selectSM1(type) {
+            const userId = type === 'sm1' ? SM1_USER_ID : SM1_REWRITE_USER_ID;
+            const title = type === 'sm1' ? 'СМ1' : 'СМ1 Перезапись';
+            
+            selectedUserId = userId;
+            clearSelection();
+            
+            // Убираем active со всех карточек сотрудников
+            document.querySelectorAll('.employee-card').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.btn-sm1').forEach(b => b.style.borderColor = 'var(--border-color)');
+            
+            // Подсвечиваем активную кнопку СМ1
+            event.target.style.borderColor = 'var(--accent-color)';
+            
+            document.getElementById('contentTitle').textContent = title;
+            loadTasks(userId, true);
+        }
+        
+        // === ВЫБОР ЗАДАЧ ===
+        function toggleTaskSelection(taskId) {
+            if (selectedTasks.has(taskId)) {
+                selectedTasks.delete(taskId);
+            } else {
+                selectedTasks.add(taskId);
+            }
+            updateActionsPanel();
+        }
+        
+        function toggleSelectAll(checkbox) {
+            const checkboxes = document.querySelectorAll('.task-checkbox');
+            checkboxes.forEach(cb => {
+                cb.checked = checkbox.checked;
+                const taskId = parseInt(cb.dataset.taskId);
+                if (checkbox.checked) {
+                    selectedTasks.add(taskId);
+                } else {
+                    selectedTasks.delete(taskId);
+                }
+            });
+            updateActionsPanel();
+        }
+        
+        function clearSelection() {
+            selectedTasks.clear();
+            document.querySelectorAll('.task-checkbox').forEach(cb => cb.checked = false);
+            const selectAll = document.querySelector('thead input[type="checkbox"]');
+            if (selectAll) selectAll.checked = false;
+            updateActionsPanel();
+        }
+        
+        function updateActionsPanel() {
+            const count = selectedTasks.size;
+            const countEl = document.getElementById('selectedCount');
+            if (countEl) countEl.textContent = `Выбрано: ${count}`;
+            
+            const panel = document.getElementById('actionsPanel');
+            if (panel) {
+                if (count > 0) {
+                    panel.classList.add('has-selection');
+                } else {
+                    panel.classList.remove('has-selection');
+                }
+            }
+            
+            const btns = ['btnToMe', 'btnToSM1', 'btnClear'];
+            btns.forEach(id => {
+                const btn = document.getElementById(id);
+                if (btn) btn.disabled = count === 0;
+            });
+            
+            const select = document.getElementById('selectResponsible');
+            if (select) select.disabled = count === 0;
+        }
+        
+        // === СМЕНА ОТВЕТСТВЕННОГО ===
+        async function reassignTasks(taskIds, responsibleUserId, responsibleName) {
+            if (taskIds.length === 0) return;
+            
+            // Подтверждение
+            const confirmed = confirm(`Сменить ответственного на "${responsibleName}" для ${taskIds.length} задач?`);
+            if (!confirmed) return;
+            
+            try {
+                const response = await fetch('/api/tasks/reassign', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        task_ids: taskIds,
+                        responsible_user_id: responsibleUserId
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    alert(`Успешно! Обновлено задач: ${data.count}`);
+                    clearSelection();
+                    // Перезагружаем текущую вкладку
+                    if (selectedUserId) {
+                        loadTasks(selectedUserId, true);
+                    }
+                } else {
+                    alert('Ошибка: ' + (data.error || 'Неизвестная ошибка'));
+                }
+            } catch (e) {
+                alert('Ошибка сети: ' + e.message);
+            }
+        }
+        
+        function reassignToMe() {
+            const taskIds = Array.from(selectedTasks);
+            reassignTasks(taskIds, MY_USER_ID, MY_USER_NAME);
+        }
+        
+        function reassignToSM1() {
+            const taskIds = Array.from(selectedTasks);
+            reassignTasks(taskIds, SM1_USER_ID, 'СМ1');
+        }
+        
+        function reassignToSelected() {
+            const select = document.getElementById('selectResponsible');
+            const userId = select.value;
+            if (!userId) return;
+            
+            const name = select.options[select.selectedIndex].text;
+            const taskIds = Array.from(selectedTasks);
+            reassignTasks(taskIds, userId, name);
+            
+            select.value = ''; // Сбрасываем выбор
+        }
+        
+        // Загрузка списка менеджеров для выпадающего списка
+        async function loadManagersForSelect() {
+            try {
+                const response = await fetch('/api/managers');
+                const data = await response.json();
+                
+                const select = document.getElementById('selectResponsible');
+                if (!select) return;
+                
+                select.innerHTML = '<option value="">Выбрать ответственного...</option>';
+                
+                let managers = [];
+                
+                // Формат AJAX API: {managers: {id: {id, option, active, ...}}}
+                if (data.managers && typeof data.managers === 'object') {
+                    for (const id in data.managers) {
+                        const m = data.managers[id];
+                        if (m.active !== false) {
+                            managers.push({ 
+                                id: m.id || id, 
+                                name: m.option || m.title || m.name || 'ID: ' + (m.id || id)
+                            });
+                        }
+                    }
+                }
+                // Формат API v4: {_embedded: {users: [...]}}
+                else if (data._embedded?.users) {
+                    managers = data._embedded.users.map(u => ({ id: u.id, name: u.name }));
+                }
+                // Массив напрямую
+                else if (Array.isArray(data)) {
+                    managers = data.map(u => ({ id: u.id, name: u.name || u.option || 'ID: ' + u.id }));
+                }
+                
+                console.log('Loaded managers:', managers.length);
+                
+                managers.sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+                managers.forEach(m => {
+                    const opt = document.createElement('option');
+                    opt.value = m.id;
+                    opt.textContent = m.name;
+                    select.appendChild(opt);
+                });
+            } catch (e) {
+                console.error('Ошибка загрузки менеджеров:', e);
+            }
+        }
+
+    </script>
+    
+    <!-- ÐœÐ¾Ð´Ð°Ð»ÐºÐ° Ð¸ÑÑ‚Ð¾Ñ€Ð¸Ð¸ -->
+    <div class="modal-overlay" id="historyModal" onclick="if(event.target === this) closeHistory()">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>ðŸ“œ Ð˜ÑÑ‚Ð¾Ñ€Ð¸Ñ Ð·Ð°Ð´Ð°Ñ‡</h3>
+                <button class="modal-close" onclick="closeHistory()">Ã—</button>
+            </div>
+            <div class="modal-body" id="historyBody">
+                <div class="history-empty">Ð˜ÑÑ‚Ð¾Ñ€Ð¸Ñ Ð¿ÑƒÑÑ‚Ð°</div>
+            </div>
+            <div class="modal-footer">
+                <span class="history-stats" id="historyStats">0 ÑÐ¾Ð±Ñ‹Ñ‚Ð¸Ð¹</span>
+                <div>
+                    <button class="btn-clear-history" onclick="exportHistoryCSV()" style="margin-right: 8px; border-color: var(--accent-color); color: var(--accent-color);">ðŸ“¥ Ð­ÐºÑÐ¿Ð¾Ñ€Ñ‚ CSV</button>
+                    <button class="btn-clear-history" onclick="clearHistory()">ðŸ—‘ï¸ ÐžÑ‡Ð¸ÑÑ‚Ð¸Ñ‚ÑŒ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+	<div class="lead-modal-overlay" id="leadModal">
+		<div class="lead-modal-content">
+			<iframe id="leadCardFrame" src=""></iframe>
+		</div>
+	</div>
+
+
+
+
+</body>
+</html>

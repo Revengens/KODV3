@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AmoCRM Tasks Monitor</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📋</text></svg>">
+    
+    <!-- Подключаем стили -->
+    <link rel="stylesheet" href="/static/css/index.css">
+</head>
+<title>AmoCRM Tasks Monitor</title>
+    <link rel="icon" href="...">
+    
+    <!-- 👇 ДОБАВИТЬ ЭТУ СТРОКУ (Шрифт Inter) 👇 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Подключаем стили -->
+    <link rel="stylesheet" href="/static/css/index.css">
+
+<body data-theme="dark">
+    <div class="container">
+        <div class="header">
+            <h1>📋 AmoCRM Tasks Monitor</h1>
+            <div class="header-buttons">
+                <button class="btn btn-primary" onclick="refreshAll()">
+                    🔄 Обновить всё
+                </button>
+                <button class="btn" id="themeToggle" onclick="toggleTheme()">☀️ Светлая тема</button>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="sidebar">
+                <div class="add-employee-section">
+                    <h3>Добавить сотрудника</h3>
+                    <div class="input-group">
+                        <input type="text" id="employeeId" placeholder="ID сотрудника" onkeypress="if(event.key==='Enter') document.getElementById('employeeName').focus()">
+                        <input type="text" id="employeeName" placeholder="Имя (необязательно)" onkeypress="if(event.key==='Enter') addEmployee()">
+                        <button class="btn btn-success" onclick="addEmployee()">+ Добавить</button>
+                    </div>
+                </div>
+
+                <div class="employees-list" id="employeesList">
+                    <div class="loading">
+                        <div class="spinner"></div>
+                        Загрузка сотрудников...
+                    </div>
+                </div>
+                
+                <div class="sm1-section" style="margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border-color);">
+                    <div class="sm1-label" style="font-size: 11px; color: var(--text-muted); margin-bottom: 8px; text-transform: uppercase;">Общие задачи</div>
+                    <button class="btn-sm1" onclick="selectSM1('sm1')" style="width: 100%; padding: 10px; margin-bottom: 6px; background: var(--container-bg); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-primary); cursor: pointer; text-align: left;">
+                        📋 СМ1
+                    </button>
+                    <button class="btn-sm1" onclick="selectSM1('sm1_rewrite')" style="width: 100%; padding: 10px; background: var(--container-bg); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-primary); cursor: pointer; text-align: left;">
+                        🔄 СМ1 Перезапись
+                    </button>
+                </div>
+                
+                <div class="history-section">
+                    <button class="btn-history" onclick="openHistory()">
+                        📜 История задач
+                        <span class="history-badge" id="historyBadge" style="display: none;">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="content-area">
+                <div class="content-header">
+                    <h2 id="contentTitle">Выберите сотрудника</h2>
+                    <div class="auto-update-status">
+                        <div class="pulse"></div>
+                        Авто-обновление: каждые 30 сек
+                    </div>
+                </div>
+
+                <div class="tasks-container" id="tasksContainer">
+                    <div class="empty-state">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                        </svg>
+                        <h3>Выберите сотрудника из списка слева</h3>
+                        <p>Чтобы увидеть задачи, добавьте сотрудника по ID</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модалка истории -->
+    <div class="modal-overlay" id="historyModal" onclick="if(event.target === this) closeHistory()">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>📜 История задач</h3>
+                <button class="modal-close" onclick="closeHistory()">×</button>
+            </div>
+            <div class="modal-body" id="historyBody">
+                <div class="history-empty">История пуста</div>
+            </div>
+            <div class="modal-footer">
+                <span class="history-stats" id="historyStats">0 событий</span>
+                <div>
+                    <button class="btn-clear-history" onclick="exportHistoryCSV()" style="margin-right: 8px; border-color: var(--accent-color); color: var(--accent-color);">📥 Экспорт CSV</button>
+                    <button class="btn-clear-history" onclick="clearHistory()">🗑️ Очистить</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Модалка карточки сделки -->
+    <div class="lead-modal-overlay" id="leadModal">
+        <div class="lead-modal-content">
+            <iframe id="leadCardFrame" src=""></iframe>
+        </div>
+    </div>
+
+    <!-- Подключаем логику -->
+    <script src="/static/js/index.js"></script>
+</body>
+</html>
